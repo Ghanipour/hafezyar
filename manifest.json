@@ -1,0 +1,21 @@
+{
+  "name": "حافظ‌یار — مرور هوشمند قرآن",
+  "short_name": "حافظ‌یار",
+  "description": "سیستم سبک، آفلاین و هوشمند مرور ۶۰۴ صفحه قرآن با تفکیک صفحه–سوره",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F4EE",
+  "theme_color": "#14532D",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%2314532D'/%3E%3Cpath d='M48 52h39c9 0 15 6 15 15v78c-6-6-15-9-24-9H48V52zm96 0h-39c-9 0-15 6-15 15v78c6-6 15-9 24-9h30V52z' fill='%23FEF3C7'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

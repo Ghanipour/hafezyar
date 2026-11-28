@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#14532D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="حافظ‌یار">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2314532D'/%3E%3Cpath d='M32 34h26c6 0 10 4 10 10v52c-4-4-10-6-16-6H32V34zm64 0H70c-6 0-10 4-10 10v52c4-4 10-6 16-6h20V34z' fill='%23FEF3C7'/%3E%3C/svg%3E">
+<title>حافظ‌یار (نسخه ۲) | مدیریت هوشمند مرور قرآن</title>
+<style>
+  :root {
+    --bg: #F6F4EE;
+    --surface: #FFFFFF;
+    --surface-2: #F0ECE1;
+    --text: #1C2520;
+    --text-muted: #5C6B63;
+    --border: #E2DDD0;
+    --primary: #14532D;
+    --primary-light: #166534;
+    --primary-soft: #E6F4EA;
+    --gold: #B45309;
+    --gold-soft: #FEF3C7;
+    --teal: #0F766E;
+    --teal-soft: #CCFBF1;
+    --rose: #B91C1C;
+    --rose-soft: #FEE2E2;
+    --slate: #64748B;
+    --slate-soft: #F1F5F9;
+    --shadow: 0 2px 10px rgba(20, 40, 28, 0.06);
+    --radius: 16px;
+    --nav-h: 68px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0F1612;
+    --surface: #18231D;
+    --surface-2: #213028;
+    --text: #EEF3EF;
+    --text-muted: #9CB0A5;
+    --border: #2A3D33;
+    --primary: #22C55E;
+    --primary-light: #16A34A;
+    --primary-soft: rgba(34, 197, 94, 0.14);
+    --gold: #F59E0B;
+    --gold-soft: rgba(245, 158, 11, 0.16);
+    --teal: #2DD4BF;
+    --teal-soft: rgba(45, 212, 191, 0.14);
+    --rose: #F87171;
+    --rose-soft: rgba(248, 113, 113, 0.14);
+    --slate: #94A3B8;
+    --slate-soft: rgba(148, 163, 184, 0.14);
+    --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Vazirmatn, "IRANSans", Tahoma, "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: calc(var(--nav-h) + 24px);
+    min-height: 100vh;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--primary);
+    color: #fff;
+    padding: 14px 16px 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+  }
+  [data-theme="dark"] .topbar {
+    background: #132A1E;
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 720px;
+    margin: 0 auto;
+    gap: 10px;
+  }
+  .brand h1 { margin: 0; font-size: 1.12rem; font-weight: 800; }
+  .brand .date-sub { font-size: 0.76rem; opacity: 0.88; margin-top: 2px; }
+  .icon-btn {
+    background: rgba(255,255,255,0.16);
+    border: none;
+    color: #fff;
+    border-radius: 12px;
+    padding: 8px 11px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .icon-btn:active { transform: scale(0.96); }
+
+  .container { max-width: 720px; margin: 0 auto; padding: 14px 14px 10px; }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.18s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .progress-card { background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%); }
+  .progress-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; gap: 8px; }
+  .progress-title { font-weight: 700; font-size: 0.95rem; }
+  .progress-num { font-size: 0.9rem; font-weight: 700; color: var(--primary); }
+  .progress-bar-wrap { height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 8px; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #16A34A, #14532D); border-radius: 999px; transition: width 0.35s ease; }
+  [data-theme="dark"] .progress-bar-fill { background: linear-gradient(90deg, #4ADE80, #16A34A); }
+  .calm-note { font-size: 0.79rem; color: var(--text-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+
+  .controls-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .chip-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 0.79rem;
+    font-family: inherit;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  [data-theme="dark"] .chip.active { color: #091A10; }
+
+  .sec-header { display: flex; justify-content: space-between; align-items: center; margin: 16px 2px 8px; }
+  .sec-title { font-size: 0.9rem; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 6px; }
+  .sec-badge { font-size: 0.73rem; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--text-muted); font-weight: 700; }
+
+  .page-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 14px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+  }
+  .page-card.lvl-1 { border-right: 4px solid var(--gold); }
+  .page-card.lvl-2 { border-right: 4px solid var(--teal); }
+  .page-card.lvl-3 { border-right: 4px solid var(--primary); }
+
+  .pc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+  .pc-main { display: flex; flex-direction: column; gap: 3px; }
+  .pc-page-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .pc-page-num { font-size: 1.04rem; font-weight: 800; color: var(--text); }
+  .pc-surah { font-size: 0.92rem; font-weight: 700; color: var(--primary); }
+  .shared-badge {
+    font-size: 0.68rem;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .pc-meta { font-size: 0.76rem; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.71rem; font-weight: 700; }
+  .pill-0 { background: var(--slate-soft); color: var(--slate); }
+  .pill-1 { background: var(--gold-soft); color: var(--gold); }
+  .pill-2 { background: var(--teal-soft); color: var(--teal); }
+  .pill-3 { background: var(--primary-soft); color: var(--primary); }
+
+  .pc-edit-btn {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 10px;
+    padding: 5px 9px;
+    font-size: 0.76rem;
+    cursor: pointer;
+    font-family: inherit;
+    flex-shrink: 0;
+  }
+  .pc-note-box {
+    background: var(--surface-2);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 9px;
+    border-right: 2px solid var(--gold);
+  }
+
+  .action-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .act-btn {
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 10px 6px;
+    font-family: inherit;
+    font-size: 0.83rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .act-btn small { font-size: 0.66rem; font-weight: 500; opacity: 0.88; }
+  .act-btn:active { transform: scale(0.96); }
+  .act-good { background: var(--primary-soft); color: var(--primary); border-color: rgba(20, 83, 45, 0.22); }
+  .act-mid { background: var(--gold-soft); color: var(--gold); border-color: rgba(180, 83, 9, 0.22); }
+  .act-weak { background: var(--rose-soft); color: var(--rose); border-color: rgba(185, 28, 28, 0.22); }
+
+  .empty-state { text-align: center; padding: 26px 16px; }
+  .empty-icon { font-size: 2.2rem; margin-bottom: 8px; }
+  .empty-state h3 { margin: 0 0 6px; font-size: 1.0rem; }
+  .empty-state p { margin: 0 0 14px; font-size: 0.84rem; color: var(--text-muted); }
+
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 11px 16px;
+    font-family: inherit;
+    font-size: 0.87rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  [data-theme="dark"] .btn-primary { color: #091A10; }
+  .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+  .btn-danger { background: var(--rose-soft); color: var(--rose); border: 1px solid rgba(185,28,28,0.25); }
+  .btn-block { width: 100%; }
+
+  .subtabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+    background: var(--surface-2);
+    padding: 5px;
+    border-radius: 14px;
+    margin-bottom: 12px;
+  }
+  .subtab {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 9px 6px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .subtab.active { background: var(--surface); color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+  .input, select, textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.88rem;
+    outline: none;
+  }
+  .input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+  .form-row { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .form-label { display: block; font-size: 0.81rem; font-weight: 700; margin-bottom: 5px; color: var(--text-muted); }
+
+  .lvl-grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .lvl-pick-btn {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 8px;
+    font-family: inherit;
+    font-size: 0.81rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    background: var(--surface);
+    color: var(--text);
+  }
+  .lvl-pick-btn.p3 { background: var(--primary-soft); color: var(--primary); border-color: rgba(20,83,45,0.25); }
+  .lvl-pick-btn.p2 { background: var(--teal-soft); color: var(--teal); border-color: rgba(15,118,110,0.25); }
+  .lvl-pick-btn.p1 { background: var(--gold-soft); color: var(--gold); border-color: rgba(180,83,9,0.25); }
+  .lvl-pick-btn.p0 { background: var(--slate-soft); color: var(--slate); border-color: rgba(100,116,139,0.25); }
+
+  .surah-list { max-height: 440px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .surah-item { border: 1px solid var(--border); border-radius: 13px; padding: 10px 12px; background: var(--surface); }
+  .surah-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
+  .surah-name { font-weight: 800; font-size: 0.91rem; }
+  .surah-range { font-size: 0.74rem; color: var(--text-muted); }
+  .surah-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .mini-lvl {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 6px 3px;
+    font-family: inherit;
+    font-size: 0.71rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--surface-2);
+    color: var(--text-muted);
+  }
+  .mini-lvl.is-active.m3 { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .mini-lvl.is-active.m2 { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .mini-lvl.is-active.m1 { background: var(--gold); color: #fff; border-color: var(--gold); }
+  .mini-lvl.is-active.m0 { background: var(--slate); color: #fff; border-color: var(--slate); }
+
+  .juz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  @media (max-width: 360px) { .juz-grid { grid-template-columns: repeat(2, 1fr); } }
+  .juz-card { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 10px; cursor: pointer; }
+  .juz-card:active { transform: scale(0.98); }
+  .juz-title { font-weight: 800; font-size: 0.87rem; }
+  .juz-pages { font-size: 0.71rem; color: var(--text-muted); margin-bottom: 6px; }
+  .stacked-bar { height: 7px; border-radius: 999px; background: var(--border); overflow: hidden; display: flex; }
+  .sb-3 { background: var(--primary); height: 100%; }
+  .sb-2 { background: var(--teal); height: 100%; }
+  .sb-1 { background: var(--gold); height: 100%; }
+
+  .page-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; }
+  @media (min-width: 540px) { .page-grid { grid-template-columns: repeat(8, 1fr); } }
+  .pg-cell {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 3px 6px;
+    text-align: center;
+    cursor: pointer;
+    background: var(--surface);
+    position: relative;
+  }
+  .pg-cell .pn { font-weight: 800; font-size: 0.85rem; display: block; line-height: 1.2; }
+  .pg-cell .ps { font-size: 0.62rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; margin-top: 2px; }
+  .pg-cell.c1 { background: var(--gold-soft); border-color: rgba(180,83,9,0.35); }
+  .pg-cell.c2 { background: var(--teal-soft); border-color: rgba(15,118,110,0.35); }
+  .pg-cell.c3 { background: var(--primary-soft); border-color: rgba(20,83,45,0.35); }
+  .pg-cell.cmixed { background: linear-gradient(135deg, var(--primary-soft) 0%, var(--gold-soft) 100%); border-color: var(--teal); }
+  .pg-dots { display: flex; justify-content: center; gap: 3px; margin-top: 3px; }
+  .pg-dot { width: 6px; height: 6px; border-radius: 50%; }
+  .pg-dot.d0 { background: var(--slate); opacity: 0.45; }
+  .pg-dot.d1 { background: var(--gold); }
+  .pg-dot.d2 { background: var(--teal); }
+  .pg-dot.d3 { background: var(--primary); }
+  .pg-cell .note-dot { position: absolute; top: 3px; left: 3px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+
+  .shared-unit-row {
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 11px 12px;
+    margin-bottom: 9px;
+    background: var(--surface-2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .shared-unit-row:active { transform: scale(0.99); }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
+  .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; box-shadow: var(--shadow); }
+  .stat-val { font-size: 1.4rem; font-weight: 800; line-height: 1.2; }
+  .stat-lbl { font-size: 0.75rem; color: var(--text-muted); margin-top: 3px; }
+
+  .week-chart { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; height: 110px; padding-top: 14px; }
+  .wc-col { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+  .wc-bar { width: 100%; max-width: 28px; background: var(--primary); border-radius: 7px 7px 3px 3px; min-height: 4px; }
+  .wc-num { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); }
+  .wc-day { font-size: 0.68rem; color: var(--text-muted); }
+
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--nav-h);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    z-index: 50;
+    box-shadow: 0 -2px 12px rgba(0,0,0,0.06);
+  }
+  .nav-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    padding: 6px 2px;
+  }
+  .nav-btn .ico { font-size: 1.26rem; line-height: 1; }
+  .nav-btn.active { color: var(--primary); }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 80;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+  .sheet {
+    background: var(--surface);
+    width: 100%;
+    max-width: 600px;
+    border-radius: 22px 22px 0 0;
+    padding: 18px 16px 24px;
+    max-height: 88vh;
+    overflow-y: auto;
+    animation: slideUp 0.2s ease;
+  }
+  @keyframes slideUp { from { transform: translateY(30px); opacity: 0.7; } to { transform: translateY(0); opacity: 1; } }
+  .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .sheet-head h3 { margin: 0; font-size: 1.0rem; }
+  .close-x { background: var(--surface-2); border: none; color: var(--text); width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; }
+
+  .toast {
+    position: fixed;
+    bottom: calc(var(--nav-h) + 14px);
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #1C2520;
+    color: #fff;
+    padding: 11px 15px;
+    border-radius: 14px;
+    font-size: 0.82rem;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.28);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+    max-width: calc(100vw - 28px);
+  }
+  [data-theme="dark"] .toast { background: #EEF3EF; color: #111; }
+  .toast.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+  .toast-undo { background: #22C55E; color: #091A10; border: none; border-radius: 8px; padding: 5px 10px; font-family: inherit; font-size: 0.77rem; font-weight: 800; cursor: pointer; flex-shrink: 0; }
+
+  .setting-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .setting-row:last-child { border-bottom: none; }
+  .setting-info strong { display: block; font-size: 0.87rem; }
+  .setting-info small { font-size: 0.74rem; color: var(--text-muted); }
+
+  details.done-box { margin-top: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 14px; }
+  details.done-box summary { cursor: pointer; font-weight: 700; font-size: 0.85rem; color: var(--primary); }
+  .done-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .done-tag { background: var(--primary-soft); color: var(--primary); padding: 4px 9px; border-radius: 9px; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+
+  .timing-box { background: var(--surface-2); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; font-size: 0.79rem; }
+  .timing-box label { display: flex; align-items: center; gap: 7px; cursor: pointer; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-row">
+    <div class="brand">
+      <h1>حافظ‌یار ۲ — مرور هوشمند قرآن</h1>
+      <div class="date-sub" id="headerDate">مصحف ۶۰۴ صفحه • تفکیک مستقل صفحه–سوره</div>
+    </div>
+    <button class="icon-btn" id="themeToggleBtn" title="تغییر تم">🌙 شب</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- TAB 1: TODAY -->
+  <section id="tab-today" class="tab-panel active">
+    <div class="card progress-card">
+      <div class="progress-top">
+        <span class="progress-title">پیشرفت آرام امروز</span>
+        <span class="progress-num" id="todayProgressText">۰ از ۱۰ مورد</span>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="todayProgressBar" style="width:0%"></div>
+      </div>
+      <div class="calm-note">
+        <span id="todaySubNote">بدون بدهی و جریمه — به اندازه توان امروز بخوانید</span>
+        <span id="activeCountBadge">۰ بخش در چرخه</span>
+      </div>
+    </div>
+
+    <div class="controls-bar" id="queueControls" style="display:none">
+      <div class="chip-group">
+        <button class="chip active" data-sort="mushaf" onclick="setSortMode('mushaf')">پیوستگی مصحفی</button>
+        <button class="chip" data-sort="urgency" onclick="setSortMode('urgency')">بیشترین فوریت</button>
+      </div>
+      <div class="chip-group">
+        <button class="chip active" data-filter="all" onclick="setQueueFilter('all')">همه</button>
+        <button class="chip" data-filter="1" onclick="setQueueFilter('1')">بازحفظ</button>
+        <button class="chip" data-filter="2" onclick="setQueueFilter('2')">فعال</button>
+        <button class="chip" data-filter="3" onclick="setQueueFilter('3')">ملکه</button>
+      </div>
+    </div>
+
+    <div id="todayQueueContainer"></div>
+
+    <div id="moreBtnWrap" style="display:none; margin-top: 8px;">
+      <button class="btn btn-outline btn-block" onclick="showMoreQueue()">نمایش موارد بیشتر در صف</button>
+    </div>
+
+    <details class="done-box" id="doneTodayBox" style="display:none">
+      <summary id="doneTodaySummary">مرورهای ثبت‌شده امروز (۰ مورد)</summary>
+      <div class="done-list" id="doneTodayList"></div>
+    </details>
+  </section>
+
+  <!-- TAB 2: SETUP -->
+  <section id="tab-setup" class="tab-panel">
+    <div class="subtabs">
+      <button class="subtab active" onclick="switchSetupMode('surah', this)">بر اساس سوره</button>
+      <button class="subtab" onclick="switchSetupMode('juz', this)">بر اساس جزء</button>
+      <button class="subtab" onclick="switchSetupMode('pages', this)">صفحه و بازه</button>
+    </div>
+
+    <div class="timing-box">
+      <strong>تنظیم زمان شروع هنگام تخصیص دسته‌جمعی:</strong>
+      <label>
+        <input type="radio" name="bulkTiming" value="smart" checked>
+        <span>هوشمند (ملکه از ۳۰ روز بعد نوبت بگیرد؛ مرور فعال آماده صف باشد)</span>
+      </label>
+      <label>
+        <input type="radio" name="bulkTiming" value="ready">
+        <span>همه همین الان در صف مرور قرار بگیرند</span>
+      </label>
+      <label>
+        <input type="radio" name="bulkTiming" value="fresh">
+        <span>تازه مرور شده‌اند (شروع نوبت از دوره کامل بعدی)</span>
+      </label>
+    </div>
+
+    <!-- Setup: Surah -->
+    <div id="setup-surah">
+      <div class="card">
+        <label class="form-label" for="surahSearch">جستجوی نام یا شماره سوره (مثلاً: واقعه، انفطار، مطففین)</label>
+        <input type="text" id="surahSearch" class="input" placeholder="نام سوره را بنویسید..." oninput="renderSurahList()">
+        <div style="font-size:0.74rem; color:var(--text-muted); margin-top:6px;">
+          هر سوره حتی در صفحات مشترک به‌صورت کاملاً مستقل ثبت می‌شود و به سوره مجاور آسیبی نمی‌زند.
+        </div>
+        <div class="surah-list" id="surahListContainer"></div>
+      </div>
+    </div>
+
+    <!-- Setup: Juz -->
+    <div id="setup-juz" style="display:none">
+      <div class="card">
+        <div style="font-size:0.81rem; color:var(--text-muted); margin-bottom:10px;">
+          روی هر جزء بزنید تا کل جزء را یکجا سطح‌بندی کنید یا صفحات آن را تکی ببینید.
+        </div>
+        <div class="juz-grid" id="setupJuzGrid"></div>
+      </div>
+    </div>
+
+    <!-- Setup: Pages & Range -->
+    <div id="setup-pages" style="display:none">
+      <div class="card">
+        <div style="font-weight:800; font-size:0.89rem; margin-bottom:8px;">تخصیص سریع یک بازه صفحه</div>
+        <div class="form-row">
+          <div style="flex:1">
+            <label class="form-label">از صفحه</label>
+            <input type="number" id="rangeStart" class="input" min="1" max="604" placeholder="مثلاً ۱">
+          </div>
+          <div style="flex:1">
+            <label class="form-label">تا صفحه</label>
+            <input type="number" id="rangeEnd" class="input" min="1" max="604" placeholder="مثلاً ۲۰">
+          </div>
+        </div>
+        <div class="lvl-grid-4">
+          <button class="lvl-pick-btn p3" onclick="applyRangeLevel(3)">سطح ۳: ملکه</button>
+          <button class="lvl-pick-btn p2" onclick="applyRangeLevel(2)">سطح ۲: مرور فعال</button>
+          <button class="lvl-pick-btn p1" onclick="applyRangeLevel(1)">سطح ۱: بازحفظ</button>
+          <button class="lvl-pick-btn p0" onclick="applyRangeLevel(0)">سطح ۰: خارج از چرخه</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="form-row" style="margin-bottom:6px;">
+          <select id="gridJuzFilter" onchange="renderPageGrid()"></select>
+          <select id="gridLvlFilter" onchange="renderPageGrid()">
+            <option value="all">همه سطوح</option>
+            <option value="3">ملکه (۳)</option>
+            <option value="2">مرور فعال (۲)</option>
+            <option value="1">بازحفظ (۱)</option>
+            <option value="0">خارج از چرخه (۰)</option>
+          </select>
+        </div>
+        <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:6px;">
+          صفحات مشترک (مثل ص ۵۸۷) با نقطه‌های رنگی هر سوره نمایش داده می‌شوند؛ با لمس آن‌ها سوره‌ها جداگانه باز می‌شوند.
+        </div>
+        <div class="page-grid" id="pageGridContainer"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: STATS -->
+  <section id="tab-stats" class="tab-panel">
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-val" id="stTotalActive" style="color:var(--primary)">۰</div>
+        <div class="stat-lbl">بخش‌های در چرخه (صفحه–سوره)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stDailyQuota" style="color:var(--teal)">۰</div>
+        <div class="stat-lbl">سهمیه پیشنهادی روزانه</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stLvl3" style="color:var(--primary)">۰</div>
+        <div class="stat-lbl">ملکه و نگهداری (سطح ۳)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stLvl2" style="color:var(--teal)">۰</div>
+        <div class="stat-lbl">مرور فعال ۱۰ روزه (سطح ۲)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stLvl1" style="color:var(--gold)">۰</div>
+        <div class="stat-lbl">بازحفظ ۵ پله‌ای (سطح ۱)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stReviews7d">۰</div>
+        <div class="stat-lbl">مرورهای ۷ روز اخیر</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:800; font-size:0.89rem; margin-bottom:4px;">روند مرور ۷ روز گذشته</div>
+      <div class="week-chart" id="weekChart"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px;">
+        <span style="font-weight:800; font-size:0.89rem;">نقشه پیشرفت ۳۰ جزء مصحف</span>
+        <span style="font-size:0.71rem; color:var(--text-muted);">سبز: ملکه • فیروزه‌ای: فعال • طلایی: بازحفظ</span>
+      </div>
+      <div class="juz-grid" id="statsJuzGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: SETTINGS -->
+  <section id="tab-settings" class="tab-panel">
+    <div class="card">
+      <div style="font-weight:800; font-size:0.94rem; margin-bottom:6px;">تنظیمات الگوریتم مرور</div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <strong>سهمیه نمایش روزانه</strong>
+          <small>۰ = خودکار (۱/۱۰ مرور فعال + نوبت‌دارهای بازحفظ)</small>
+        </div>
+        <input type="number" id="setDailyCap" class="input" style="width:84px; text-align:center;" min="0" max="100" onchange="saveSettingsFromUI()">
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <strong>دوره استاندارد مرور فعال (روز)</strong>
+          <small>پیش‌فرض: ۱۰ روز</small>
+        </div>
+        <input type="number" id="setActiveCycle" class="input" style="width:84px; text-align:center;" min="5" max="30" onchange="saveSettingsFromUI()">
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <strong>دوره شروع سطح ملکه (روز)</strong>
+          <small>پیش‌فرض: ۳۰ روز (حداکثر تا ۴۵ روز کش می‌آید)</small>
+        </div>
+        <input type="number" id="setMasterCycle" class="input" style="width:84px; text-align:center;" min="15" max="90" onchange="saveSettingsFromUI()">
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:800; font-size:0.94rem; margin-bottom:8px;">خروجی اکسل و پشتیبان‌گیری</div>
+      <div style="display:flex; flex-direction:column; gap:9px;">
+        <button class="btn btn-primary btn-block" onclick="exportCSV()">📊 دانلود خروجی اکسل (CSV فارسی)</button>
+        <button class="btn btn-outline btn-block" onclick="exportJSON()">💾 دانلود فایل پشتیبان (JSON)</button>
+        <label class="btn btn-outline btn-block" style="cursor:pointer;">
+          📂 بازیابی از فایل پشتیبان (JSON)
+          <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+        </label>
+        <button class="btn btn-outline btn-block" onclick="copyTextBackup()">📋 کپی متنی پشتیبان (برای ذخیره در یادداشت/تلگرام)</button>
+        <button class="btn btn-outline btn-block" onclick="openPasteModal()">📥 بازیابی از متن پشتیبان کپی‌شده</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:800; font-size:0.94rem; margin-bottom:8px;">نمونه آزمایشی و بازنشانی</div>
+      <div style="display:flex; flex-direction:column; gap:9px;">
+        <button class="btn btn-outline btn-block" onclick="loadSampleData()">🧪 نمونه آزمایشی (واقعه + ص ۵۸۷ انفطار/مطففین)</button>
+        <button class="btn btn-danger btn-block" onclick="resetAllData()">🗑️ پاک‌سازی کامل و شروع از صفر</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-tab="today" onclick="switchTab('today', this)">
+    <span class="ico">📖</span>
+    <span>مرور امروز</span>
+  </button>
+  <button class="nav-btn" data-tab="setup" onclick="switchTab('setup', this)">
+    <span class="ico">🗂️</span>
+    <span>چیدمان سطوح</span>
+  </button>
+  <button class="nav-btn" data-tab="stats" onclick="switchTab('stats', this)">
+    <span class="ico">📊</span>
+    <span>آمار و نقشه</span>
+  </button>
+  <button class="nav-btn" data-tab="settings" onclick="switchTab('settings', this)">
+    <span class="ico">⚙️</span>
+    <span>تنظیمات</span>
+  </button>
+</nav>
+
+<!-- SHARED PAGE PICKER MODAL -->
+<div class="modal-backdrop" id="sharedPageModal" onclick="if(event.target===this) closeModal('sharedPageModal')">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3 id="spmTitle">تفکیک سوره‌های صفحه مشترک</h3>
+      <button class="close-x" onclick="closeModal('sharedPageModal')">×</button>
+    </div>
+    <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">
+      این صفحه بین چند سوره مشترک است. برای تنظیم مستقل هر سوره روی آن بزنید:
+    </div>
+    <div id="spmList"></div>
+  </div>
+</div>
+
+<!-- UNIT EDIT MODAL -->
+<div class="modal-backdrop" id="unitModal" onclick="if(event.target===this) closeModal('unitModal')">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3 id="umTitle">صفحه ۱</h3>
+      <button class="close-x" onclick="closeModal('unitModal')">×</button>
+    </div>
+    <div id="umSub" style="font-size:0.81rem; color:var(--text-muted); margin-bottom:12px;"></div>
+
+    <label class="form-label">سطح تسلط این بخش:</label>
+    <div class="lvl-grid-4" style="margin-bottom:12px;">
+      <button class="lvl-pick-btn p3" id="umBtn3" onclick="setModalLevel(3)">سطح ۳: ملکه</button>
+      <button class="lvl-pick-btn p2" id="umBtn2" onclick="setModalLevel(2)">سطح ۲: مرور فعال</button>
+      <button class="lvl-pick-btn p1" id="umBtn1" onclick="setModalLevel(1)">سطح ۱: بازحفظ</button>
+      <button class="lvl-pick-btn p0" id="umBtn0" onclick="setModalLevel(0)">سطح ۰: خارج از چرخه</button>
+    </div>
+
+    <div id="umLadderRow" style="display:none; margin-bottom:10px;">
+      <label class="form-label">پله فعلی نردبان بازحفظ (۱ تا ۵):</label>
+      <select id="umLadderStep">
+        <option value="0">پله ۱ — روز ۰ (شروع بازحفظ)</option>
+        <option value="1">پله ۲ — روز ۱</option>
+        <option value="2">پله ۳ — روز ۳</option>
+        <option value="3">پله ۴ — روز ۶</option>
+        <option value="4">پله ۵ — روز ۱۰ (پله آخر)</option>
+      </select>
+    </div>
+
+    <div id="umIntervalRow" style="display:none; margin-bottom:10px;">
+      <div class="form-row">
+        <div style="flex:1">
+          <label class="form-label">دوره مرور (روز)</label>
+          <input type="number" id="umInterval" class="input" min="1" max="90">
+        </div>
+        <div style="flex:1">
+          <label class="form-label">وضعیت نوبت فعلی</label>
+          <select id="umReadySelect">
+            <option value="keep">تغییر نکند</option>
+            <option value="now">الان آماده مرور باشد</option>
+            <option value="today">تازه مرور شده (از امروز حساب شود)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:14px;">
+      <label class="form-label" for="umNote">یادداشت شخصی (متشابهات، نقطه لغزش):</label>
+      <textarea id="umNote" rows="2" placeholder="مثلاً: دقت به پایان آیه یا تشابه با سوره دیگر..."></textarea>
+    </div>
+
+    <button class="btn btn-primary btn-block" onclick="saveUnitModal()">ذخیره تغییرات</button>
+  </div>
+</div>
+
+<!-- JUZ MODAL -->
+<div class="modal-backdrop" id="juzModal" onclick="if(event.target===this) closeModal('juzModal')">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3 id="jmTitle">مدیریت جزء</h3>
+      <button class="close-x" onclick="closeModal('juzModal')">×</button>
+    </div>
+    <div id="jmInfo" style="font-size:0.81rem; color:var(--text-muted); margin-bottom:10px;"></div>
+    <div style="font-size:0.81rem; font-weight:700; margin-bottom:6px;">تخصیص یکجای کل این جزء:</div>
+    <div class="lvl-grid-4" style="margin-bottom:14px;">
+      <button class="lvl-pick-btn p3" onclick="applyJuzBulk(3)">کل جزء ← ملکه</button>
+      <button class="lvl-pick-btn p2" onclick="applyJuzBulk(2)">کل جزء ← مرور فعال</button>
+      <button class="lvl-pick-btn p1" onclick="applyJuzBulk(1)">کل جزء ← بازحفظ</button>
+      <button class="lvl-pick-btn p0" onclick="applyJuzBulk(0)">کل جزء ← خارج از چرخه</button>
+    </div>
+    <button class="btn btn-outline btn-block" onclick="openJuzInGrid()">مشاهده و ویرایش تکی صفحات این جزء</button>
+  </div>
+</div>
+
+<!-- PASTE BACKUP MODAL -->
+<div class="modal-backdrop" id="pasteModal" onclick="if(event.target===this) closeModal('pasteModal')">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3>بازیابی از متن پشتیبان</h3>
+      <button class="close-x" onclick="closeModal('pasteModal')">×</button>
+    </div>
+    <label class="form-label" for="pasteBackupInput">متن پشتیبان JSON کپی‌شده را اینجا جای‌گذاری (Paste) کنید:</label>
+    <textarea id="pasteBackupInput" rows="5" style="direction:ltr; font-size:0.75rem;" placeholder='{"version":2,...}'></textarea>
+    <button class="btn btn-primary btn-block" style="margin-top:10px;" onclick="restoreFromPastedText()">بازیابی اطلاعات</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span id="toastMsg"></span>
+  <button class="toast-undo" id="toastUndoBtn" style="display:none" onclick="performUndo()">بازگشت</button>
+</div>
+
+<script>
+const SURAHS = [{"id":1,"name":"الفاتحة","start":1,"end":1},{"id":2,"name":"البقرة","start":2,"end":49},{"id":3,"name":"آل عمران","start":50,"end":76},{"id":4,"name":"النساء","start":77,"end":106},{"id":5,"name":"المائدة","start":106,"end":127},{"id":6,"name":"الأنعام","start":128,"end":150},{"id":7,"name":"الأعراف","start":151,"end":176},{"id":8,"name":"الأنفال","start":177,"end":186},{"id":9,"name":"التوبة","start":187,"end":207},{"id":10,"name":"يونس","start":208,"end":221},{"id":11,"name":"هود","start":221,"end":235},{"id":12,"name":"يوسف","start":235,"end":248},{"id":13,"name":"الرعد","start":249,"end":255},{"id":14,"name":"إبراهيم","start":255,"end":261},{"id":15,"name":"الحجر","start":262,"end":267},{"id":16,"name":"النحل","start":267,"end":281},{"id":17,"name":"الإسراء","start":282,"end":293},{"id":18,"name":"الكهف","start":293,"end":304},{"id":19,"name":"مريم","start":305,"end":312},{"id":20,"name":"طه","start":312,"end":321},{"id":21,"name":"الأنبياء","start":322,"end":331},{"id":22,"name":"الحج","start":332,"end":341},{"id":23,"name":"المؤمنون","start":342,"end":349},{"id":24,"name":"النور","start":350,"end":359},{"id":25,"name":"الفرقان","start":359,"end":366},{"id":26,"name":"الشعراء","start":367,"end":376},{"id":27,"name":"النمل","start":377,"end":385},{"id":28,"name":"القصص","start":385,"end":396},{"id":29,"name":"العنكبوت","start":396,"end":404},{"id":30,"name":"الروم","start":404,"end":410},{"id":31,"name":"لقمان","start":411,"end":414},{"id":32,"name":"السجدة","start":415,"end":417},{"id":33,"name":"الأحزاب","start":418,"end":427},{"id":34,"name":"سبأ","start":428,"end":434},{"id":35,"name":"فاطر","start":434,"end":440},{"id":36,"name":"يس","start":440,"end":445},{"id":37,"name":"الصافات","start":446,"end":452},{"id":38,"name":"ص","start":453,"end":458},{"id":39,"name":"الزمر","start":458,"end":467},{"id":40,"name":"غافر","start":467,"end":476},{"id":41,"name":"فصلت","start":477,"end":482},{"id":42,"name":"الشورى","start":483,"end":489},{"id":43,"name":"الزخرف","start":489,"end":495},{"id":44,"name":"الدخان","start":496,"end":498},{"id":45,"name":"الجاثية","start":499,"end":502},{"id":46,"name":"الأحقاف","start":502,"end":506},{"id":47,"name":"محمد","start":507,"end":510},{"id":48,"name":"الفتح","start":511,"end":515},{"id":49,"name":"الحجرات","start":515,"end":517},{"id":50,"name":"ق","start":518,"end":520},{"id":51,"name":"الذاريات","start":520,"end":523},{"id":52,"name":"الطور","start":523,"end":525},{"id":53,"name":"النجم","start":526,"end":528},{"id":54,"name":"القمر","start":528,"end":531},{"id":55,"name":"الرحمن","start":531,"end":534},{"id":56,"name":"الواقعة","start":534,"end":537},{"id":57,"name":"الحديد","start":537,"end":541},{"id":58,"name":"المجادلة","start":542,"end":545},{"id":59,"name":"الحشر","start":545,"end":548},{"id":60,"name":"الممتحنة","start":549,"end":551},{"id":61,"name":"الصف","start":551,"end":552},{"id":62,"name":"الجمعة","start":553,"end":554},{"id":63,"name":"المنافقون","start":554,"end":555},{"id":64,"name":"التغابن","start":556,"end":557},{"id":65,"name":"الطلاق","start":558,"end":559},{"id":66,"name":"التحريم","start":560,"end":561},{"id":67,"name":"الملك","start":562,"end":564},{"id":68,"name":"القلم","start":564,"end":566},{"id":69,"name":"الحاقة","start":566,"end":568},{"id":70,"name":"المعارج","start":568,"end":570},{"id":71,"name":"نوح","start":570,"end":571},{"id":72,"name":"الجن","start":572,"end":573},{"id":73,"name":"المزمل","start":574,"end":575},{"id":74,"name":"المدثر","start":575,"end":577},{"id":75,"name":"القيامة","start":577,"end":578},{"id":76,"name":"الإنسان","start":578,"end":580},{"id":77,"name":"المرسلات","start":580,"end":581},{"id":78,"name":"النبأ","start":582,"end":583},{"id":79,"name":"النازعات","start":583,"end":584},{"id":80,"name":"عبس","start":585,"end":585},{"id":81,"name":"التكوير","start":586,"end":586},{"id":82,"name":"الانفطار","start":587,"end":587},{"id":83,"name":"المطففين","start":587,"end":589},{"id":84,"name":"الانشقاق","start":589,"end":589},{"id":85,"name":"البروج","start":590,"end":590},{"id":86,"name":"الطارق","start":591,"end":591},{"id":87,"name":"الأعلى","start":591,"end":592},{"id":88,"name":"الغاشية","start":592,"end":592},{"id":89,"name":"الفجر","start":593,"end":594},{"id":90,"name":"البلد","start":594,"end":594},{"id":91,"name":"الشمس","start":595,"end":595},{"id":92,"name":"الليل","start":595,"end":596},{"id":93,"name":"الضحى","start":596,"end":596},{"id":94,"name":"الشرح","start":596,"end":596},{"id":95,"name":"التين","start":597,"end":597},{"id":96,"name":"العلق","start":597,"end":597},{"id":97,"name":"القدر","start":598,"end":598},{"id":98,"name":"البينة","start":598,"end":599},{"id":99,"name":"الزلزلة","start":599,"end":599},{"id":100,"name":"العاديات","start":599,"end":600},{"id":101,"name":"القارعة","start":600,"end":600},{"id":102,"name":"التكاثر","start":600,"end":600},{"id":103,"name":"العصر","start":601,"end":601},{"id":104,"name":"الهمزة","start":601,"end":601},{"id":105,"name":"الفيل","start":601,"end":601},{"id":106,"name":"قريش","start":602,"end":602},{"id":107,"name":"الماعون","start":602,"end":602},{"id":108,"name":"الكوثر","start":602,"end":602},{"id":109,"name":"الكافرون","start":603,"end":603},{"id":110,"name":"النصر","start":603,"end":603},{"id":111,"name":"المسد","start":603,"end":603},{"id":112,"name":"الإخلاص","start":604,"end":604},{"id":113,"name":"الفلق","start":604,"end":604},{"id":114,"name":"الناس","start":604,"end":604}];
+const STORAGE_KEY_V2 = "hafezyar_v2_state";
+const STORAGE_KEY_V1 = "hafezyar_v1_state";
+const LADDER_GAPS = [0, 1, 2, 3, 4];
+const LADDER_LABELS = ["روز ۰", "روز ۱", "روز ۳", "روز ۶", "روز ۱۰"];
+
+// Build Page-Surah Unit Architecture
+const UNITS = [];
+const UNIT_META = {};
+const PAGE_UNITS = {};
+const SURAH_UNITS = {};
+
+for (let p = 1; p <= 604; p++) PAGE_UNITS[p] = [];
+for (const s of SURAHS) SURAH_UNITS[s.id] = [];
+
+for (const s of SURAHS) {
+  for (let p = s.start; p <= s.end; p++) {
+    const uid = `${p}_${s.id}`;
+    const juz = p <= 21 ? 1 : (p >= 582 ? 30 : Math.floor((p - 22) / 20) + 2);
+    const meta = {
+      uid,
+      page: p,
+      juz,
+      surahId: s.id,
+      surahName: s.name,
+      isShared: false,
+      order: p * 1000 + s.id
+    };
+    UNITS.push(uid);
+    UNIT_META[uid] = meta;
+    PAGE_UNITS[p].push(uid);
+    SURAH_UNITS[s.id].push(uid);
+  }
+}
+UNITS.sort((a, b) => UNIT_META[a].order - UNIT_META[b].order);
+for (let p = 1; p <= 604; p++) {
+  if (PAGE_UNITS[p].length > 1) {
+    for (const uid of PAGE_UNITS[p]) UNIT_META[uid].isShared = true;
+  }
+}
+
+function getJuzRange(j) {
+  if (j === 1) return [1, 21];
+  if (j === 30) return [582, 604];
+  return [20 * (j - 1) + 2, 20 * j + 1];
+}
+
+function getJuzUnits(j) {
+  const [sp, ep] = getJuzRange(j);
+  const res = [];
+  for (let p = sp; p <= ep; p++) {
+    for (const uid of PAGE_UNITS[p]) res.push(uid);
+  }
+  return res;
+}
+
+const FA_DIGITS = ["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
+function toFa(val) { return String(val).replace(/\d/g, d => FA_DIGITS[d]); }
+function normalizeArFa(str) {
+  return (str || "")
+    .replace(/[يئ]/g, "ی")
+    .replace(/ك/g, "ک")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ة/g, "ه")
+    .replace(/[\u064B-\u065F\u0670]/g, "")
+    .trim()
+    .toLowerCase();
+}
+
+function getTodayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+function daysBetween(dateStrA, dateStrB) {
+  if (!dateStrA || !dateStrB) return 999;
+  const [ya, ma, da] = dateStrA.split("-").map(Number);
+  const [yb, mb, db] = dateStrB.split("-").map(Number);
+  return Math.round((Date.UTC(yb, mb - 1, db) - Date.UTC(ya, ma - 1, da)) / 86400000);
+}
+function shiftDateStr(dateStr, deltaDays) {
+  const [y, m, d] = dateStr.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + deltaDays));
+  return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth()+1).padStart(2,"0")}-${String(dt.getUTCDate()).padStart(2,"0")}`;
+}
+function gregorianToJalali(gy, gm, gd) {
+  const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+  let gy2 = (gm > 2) ? (gy + 1) : gy;
+  let days = 355666 + (365 * gy) + Math.floor((gy2 + 3) / 4) - Math.floor((gy2 + 99) / 100) + Math.floor((gy2 + 399) / 400) + gd + g_d_m[gm - 1];
+  let jy = -1595 + (33 * Math.floor(days / 12053));
+  days %= 12053;
+  jy += 4 * Math.floor(days / 1461);
+  days %= 1461;
+  if (days > 365) { jy += Math.floor((days - 1) / 365); days = (days - 1) % 365; }
+  const jm = (days < 186) ? 1 + Math.floor(days / 31) : 7 + Math.floor((days - 186) / 30);
+  const jd = 1 + ((days < 186) ? (days % 31) : ((days - 186) % 30));
+  return [jy, jm, jd];
+}
+const J_MONTHS = ["","فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+const FA_WEEKDAYS = ["یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنج‌شنبه","جمعه","شنبه"];
+
+function formatJalali(dateStr, withMonthName = true) {
+  if (!dateStr) return "—";
+  const [y, m, d] = dateStr.split("-").map(Number);
+  const [jy, jm, jd] = gregorianToJalali(y, m, d);
+  if (withMonthName) return `${toFa(jd)} ${J_MONTHS[jm]} ${toFa(jy)}`;
+  return `${jy}/${String(jm).padStart(2,"0")}/${String(jd).padStart(2,"0")}`;
+}
+
+function defaultUnitData() {
+  return { level: 0, step: 0, interval: 10, lastReview: null, count: 0, note: "" };
+}
+
+function createDefaultState() {
+  const units = {};
+  for (const uid of UNITS) units[uid] = defaultUnitData();
+  return {
+    version: 2,
+    settings: { dailyCap: 0, activeCycle: 10, masterCycle: 30, dark: false },
+    units,
+    history: {}
+  };
+}
+
+function hydrateState(parsed) {
+  const def = createDefaultState();
+  if (!parsed || typeof parsed !== "object") return def;
+  const merged = {
+    version: 2,
+    settings: Object.assign(def.settings, parsed.settings || {}),
+    units: def.units,
+    history: {}
+  };
+  if (parsed.units) {
+    for (const uid of UNITS) {
+      if (parsed.units[uid]) merged.units[uid] = Object.assign(defaultUnitData(), parsed.units[uid]);
+    }
+    merged.history = parsed.history || {};
+  } else if (parsed.pages) {
+    // Auto-migrate from v1 page-only data
+    for (let p = 1; p <= 604; p++) {
+      if (parsed.pages[p]) {
+        for (const uid of PAGE_UNITS[p]) {
+          merged.units[uid] = Object.assign(defaultUnitData(), parsed.pages[p]);
+        }
+      }
+    }
+    if (parsed.history) {
+      for (const dt of Object.keys(parsed.history)) {
+        const list = [];
+        for (const p of parsed.history[dt]) {
+          if (PAGE_UNITS[p]) {
+            for (const uid of PAGE_UNITS[p]) list.push(uid);
+          }
+        }
+        merged.history[dt] = list;
+      }
+    }
+  }
+  return merged;
+}
+
+function loadState() {
+  try {
+    const rawV2 = localStorage.getItem(STORAGE_KEY_V2);
+    if (rawV2) return hydrateState(JSON.parse(rawV2));
+    const rawV1 = localStorage.getItem(STORAGE_KEY_V1);
+    if (rawV1) {
+      const migrated = hydrateState(JSON.parse(rawV1));
+      localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(migrated));
+      return migrated;
+    }
+    return createDefaultState();
+  } catch (e) {
+    return createDefaultState();
+  }
+}
+
+let state = loadState();
+let sortMode = "mushaf";
+let queueFilter = "all";
+let extraQueueCount = 0;
+let undoSnapshot = null;
+let toastTimer = null;
+let editingUid = null;
+let modalSelectedLevel = 0;
+let activeJuzModal = 1;
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(state));
+  } catch (e) {
+    showToast("خطا در ذخیره محلی مرورگر. لطفاً پشتیبان بگیرید.", false);
+  }
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.settings.dark ? "dark" : "light");
+  document.getElementById("themeToggleBtn").textContent = state.settings.dark ? "☀️ روز" : "🌙 شب";
+}
+document.getElementById("themeToggleBtn").onclick = () => {
+  state.settings.dark = !state.settings.dark;
+  saveState();
+  applyTheme();
+};
+
+function showToast(msg, allowUndo = false) {
+  const el = document.getElementById("toast");
+  document.getElementById("toastMsg").textContent = msg;
+  document.getElementById("toastUndoBtn").style.display = allowUndo ? "inline-block" : "none";
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.classList.remove("show"); }, allowUndo ? 6000 : 3200);
+}
+function saveUndoPoint() { undoSnapshot = JSON.stringify(state); }
+function performUndo() {
+  if (!undoSnapshot) return;
+  state = JSON.parse(undoSnapshot);
+  undoSnapshot = null;
+  saveState();
+  renderAll();
+  showToast("آخرین تغییر برگردانده شد.", false);
+}
+
+function switchTab(tabName, btnEl) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.getElementById("tab-" + tabName).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  if (btnEl) btnEl.classList.add("active");
+  else document.querySelector(`.nav-btn[data-tab="${tabName}"]`).classList.add("active");
+
+  if (tabName === "today") renderToday();
+  if (tabName === "setup") { renderSurahList(); renderJuzGrids(); renderPageGrid(); }
+  if (tabName === "stats") renderStats();
+  if (tabName === "settings") renderSettingsUI();
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function switchSetupMode(mode, btnEl) {
+  ["surah","juz","pages"].forEach(m => {
+    document.getElementById("setup-" + m).style.display = m === mode ? "block" : "none";
+  });
+  document.querySelectorAll(".subtab").forEach(b => b.classList.remove("active"));
+  if (btnEl) btnEl.classList.add("active");
+  if (mode === "surah") renderSurahList();
+  if (mode === "juz") renderJuzGrids();
+  if (mode === "pages") renderPageGrid();
+}
+
+function getTodayReviewedSet() {
+  return new Set(state.history[getTodayStr()] || []);
+}
+
+function computeStats() {
+  let c0 = 0, c1 = 0, c2 = 0, c3 = 0, due1 = 0;
+  const today = getTodayStr();
+  const reviewedToday = getTodayReviewedSet();
+
+  for (const uid of UNITS) {
+    const u = state.units[uid];
+    if (u.level === 0) c0++;
+    else if (u.level === 1) {
+      c1++;
+      const gap = LADDER_GAPS[u.step] || 0;
+      const ds = u.lastReview ? daysBetween(u.lastReview, today) : 999;
+      if (!reviewedToday.has(uid) && ds >= gap) due1++;
+    }
+    else if (u.level === 2) c2++;
+    else if (u.level === 3) c3++;
+  }
+  const activeCycle = Math.max(5, Number(state.settings.activeCycle) || 10);
+  const masterCycle = Math.max(15, Number(state.settings.masterCycle) || 30);
+  const autoQuota = Math.max(
+    (c1 + c2 + c3) > 0 ? 1 : 0,
+    due1 + Math.ceil(c2 / activeCycle) + Math.ceil(c3 / masterCycle)
+  );
+  const target = state.settings.dailyCap > 0 ? state.settings.dailyCap : autoQuota;
+  return { c0, c1, c2, c3, totalInCycle: c1 + c2 + c3, due1, autoQuota, target };
+}
+
+function getUnitUrgency(uid, today) {
+  const u = state.units[uid];
+  if (u.level === 0) return -1;
+  const targetGap = u.level === 1 ? (LADDER_GAPS[u.step] || 0) : Math.max(1, u.interval);
+  if (!u.lastReview) return u.level === 1 ? 5.0 : (u.level === 2 ? 1.5 : 1.05);
+  const ds = Math.max(0, daysBetween(u.lastReview, today));
+  if (targetGap === 0) return 5.0;
+  return ds / targetGap;
+}
+
+function setSortMode(mode) {
+  sortMode = mode;
+  document.querySelectorAll("[data-sort]").forEach(b => b.classList.toggle("active", b.dataset.sort === mode));
+  renderToday();
+}
+function setQueueFilter(f) {
+  queueFilter = f;
+  extraQueueCount = 0;
+  document.querySelectorAll("[data-filter]").forEach(b => b.classList.toggle("active", b.dataset.filter === f));
+  renderToday();
+}
+function showMoreQueue() {
+  extraQueueCount += 10;
+  renderToday();
+}
+
+function recordReview(uid, rating) {
+  saveUndoPoint();
+  const today = getTodayStr();
+  const u = state.units[uid];
+  const meta = UNIT_META[uid];
+  const label = `ص ${toFa(meta.page)} (${meta.surahName})`;
+  const activeCycle = Math.max(5, Number(state.settings.activeCycle) || 10);
+  const masterCycle = Math.max(15, Number(state.settings.masterCycle) || 30);
+  const masterMax = Math.max(masterCycle + 15, 45);
+  let msg = "";
+
+  if (u.level === 1) {
+    if (rating === "good") {
+      if (u.step >= 4) {
+        u.level = 2; u.step = 0; u.interval = activeCycle;
+        msg = `🎉 ${label} به «مرور فعال» ارتقا یافت (دوره ${toFa(activeCycle)} روزه)`;
+      } else {
+        u.step += 1; u.interval = LADDER_GAPS[u.step];
+        msg = `${label} ثبت شد • پله بعدی: ${LADDER_LABELS[u.step]} (${toFa(u.interval)} روز بعد)`;
+      }
+    } else if (rating === "mid") {
+      const gap = Math.max(1, LADDER_GAPS[u.step] || 1);
+      u.interval = gap;
+      msg = `${label} ثبت شد • تکرار همان پله در ${toFa(gap)} روز بعد`;
+    } else {
+      u.step = Math.max(0, u.step - 1);
+      u.interval = 1;
+      msg = `${label} برای مرور مجدد فردا تنظیم شد`;
+    }
+  } else if (u.level === 2) {
+    if (rating === "good") {
+      if (u.interval < activeCycle) u.interval = activeCycle;
+      else if (u.interval < Math.round(activeCycle * 1.4)) u.interval = Math.round(activeCycle * 1.4);
+      else if (u.interval < Math.round(activeCycle * 2.1)) u.interval = Math.round(activeCycle * 2.1);
+      else if (u.interval < masterCycle) u.interval = masterCycle;
+      else {
+        u.level = 3; u.interval = masterMax;
+        msg = `🌟 ${label} به سطح «ملکه» رسید (دوره ${toFa(masterMax)} روزه)`;
+      }
+      if (!msg) msg = `${label} عالی بود • نوبت بعدی: ${toFa(u.interval)} روز بعد`;
+    } else if (rating === "mid") {
+      u.interval = activeCycle;
+      msg = `${label} ثبت شد • ماندن در چرخه ${toFa(activeCycle)} روزه`;
+    } else {
+      u.interval = 3;
+      msg = `${label} با دوره کوتاه ۳ روزه ثبت شد`;
+    }
+  } else if (u.level === 3) {
+    if (rating === "good") {
+      u.interval = masterMax;
+      msg = `${label} همچنان ملکه است • نوبت بعدی: ${toFa(masterMax)} روز بعد`;
+    } else if (rating === "mid") {
+      u.interval = Math.max(14, Math.round(masterCycle * 0.7));
+      msg = `${label} ثبت شد • نوبت بعدی: ${toFa(u.interval)} روز بعد`;
+    } else {
+      u.level = 2; u.interval = 5;
+      msg = `${label} برای تقویت به «مرور فعال» (۵ روز بعد) منتقل شد`;
+    }
+  }
+
+  u.lastReview = today;
+  u.count = (u.count || 0) + 1;
+
+  if (!state.history[today]) state.history[today] = [];
+  if (!state.history[today].includes(uid)) state.history[today].push(uid);
+
+  saveState();
+  renderToday();
+  showToast(msg, true);
+}
+
+function renderToday() {
+  const today = getTodayStr();
+  const st = computeStats();
+  const reviewedToday = getTodayReviewedSet();
+  const doneCount = reviewedToday.size;
+
+  const target = st.target;
+  document.getElementById("todayProgressText").textContent =
+    target > 0 ? `${toFa(doneCount)} از ${toFa(target)} مورد` : `${toFa(doneCount)} مورد`;
+  const pct = target > 0 ? Math.min(100, Math.round((doneCount / target) * 100)) : 0;
+  document.getElementById("todayProgressBar").style.width = pct + "%";
+  document.getElementById("activeCountBadge").textContent = `${toFa(st.totalInCycle)} بخش در چرخه`;
+  document.getElementById("todaySubNote").textContent = (doneCount >= target && target > 0)
+    ? "سهمیه پیشنهادی امروز کامل شد؛ خداقوت!"
+    : "بدون بدهی و جریمه — هر چقدر امروز توان دارید بخوانید";
+
+  const container = document.getElementById("todayQueueContainer");
+  const controls = document.getElementById("queueControls");
+  const moreWrap = document.getElementById("moreBtnWrap");
+
+  const doneBox = document.getElementById("doneTodayBox");
+  if (doneCount > 0) {
+    doneBox.style.display = "block";
+    document.getElementById("doneTodaySummary").textContent = `مرورهای ثبت‌شده امروز (${toFa(doneCount)} مورد)`;
+    const sortedDone = Array.from(reviewedToday).filter(id => UNIT_META[id]).sort((a, b) => UNIT_META[a].order - UNIT_META[b].order);
+    document.getElementById("doneTodayList").innerHTML = sortedDone
+      .map(uid => `<span class="done-tag" onclick="openUnitModal('${uid}')">ص ${toFa(UNIT_META[uid].page)} (${UNIT_META[uid].surahName})</span>`)
+      .join("");
+  } else {
+    doneBox.style.display = "none";
+  }
+
+  if (st.totalInCycle === 0) {
+    controls.style.display = "none";
+    moreWrap.style.display = "none";
+    container.innerHTML = `
+      <div class="card empty-state">
+        <div class="empty-icon">📖</div>
+        <h3>آماده شروع سبک و منظم هستید؟</h3>
+        <p>در نسخه ۲، هر سوره در صفحات مشترک (مثل انفطار و مطففین در ص ۵۸۷ یا مرزهای واقعه) کاملاً مستقل ثبت می‌شود. از «چیدمان سطوح» شروع کنید یا نمونه آزمایشی را ببینید.</p>
+        <div style="display:flex; flex-direction:column; gap:8px; max-width:320px; margin:0 auto;">
+          <button class="btn btn-primary" onclick="switchTab('setup')">ورود به چیدمان سطوح</button>
+          <button class="btn btn-outline" onclick="loadSampleData()">تست سریع (واقعه + ص ۵۸۷ انفطار/مطففین)</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  controls.style.display = "flex";
+
+  const lvl1Due = [];
+  const longTermCandidates = [];
+
+  for (const uid of UNITS) {
+    const u = state.units[uid];
+    if (u.level === 0 || reviewedToday.has(uid)) continue;
+    if (queueFilter !== "all" && String(u.level) !== queueFilter) continue;
+
+    const urg = getUnitUrgency(uid, today);
+    const ds = u.lastReview ? daysBetween(u.lastReview, today) : null;
+
+    if (u.level === 1) {
+      const gap = LADDER_GAPS[u.step] || 0;
+      if (ds === null || ds >= gap) lvl1Due.push({ uid, urg, ds });
+    } else {
+      longTermCandidates.push({ uid, urg, ds });
+    }
+  }
+
+  longTermCandidates.sort((a, b) => (b.urg - a.urg) || (UNIT_META[a.uid].order - UNIT_META[b.uid].order));
+
+  const remainingQuota = Math.max(5, (target - doneCount)) + extraQueueCount;
+  const dueLong = longTermCandidates.filter(x => x.urg >= 1.0);
+  const visibleLong = dueLong.length > 0
+    ? dueLong.slice(0, Math.max(remainingQuota, 8))
+    : longTermCandidates.slice(0, Math.min(remainingQuota, 6));
+
+  const totalLongAvailable = longTermCandidates.length;
+  const hasMore = visibleLong.length < totalLongAvailable;
+
+  if (sortMode === "mushaf") {
+    lvl1Due.sort((a, b) => UNIT_META[a.uid].order - UNIT_META[b.uid].order);
+    visibleLong.sort((a, b) => UNIT_META[a.uid].order - UNIT_META[b.uid].order);
+  } else {
+    lvl1Due.sort((a, b) => (b.urg - a.urg) || (UNIT_META[a.uid].order - UNIT_META[b.uid].order));
+    visibleLong.sort((a, b) => (b.urg - a.urg) || (UNIT_META[a.uid].order - UNIT_META[b.uid].order));
+  }
+
+  let html = "";
+  if (lvl1Due.length > 0) {
+    html += `<div class="sec-header">
+      <span class="sec-title">🌱 مرور نزدیک (نردبان بازحفظ)</span>
+      <span class="sec-badge">${toFa(lvl1Due.length)} مورد</span>
+    </div>`;
+    html += lvl1Due.map(item => buildUnitCardHTML(item.uid, item.ds)).join("");
+  }
+
+  if (visibleLong.length > 0) {
+    const label = dueLong.length > 0
+      ? "📚 صف اولویت مرور دور (فعال و ملکه)"
+      : "✨ موارد پیش‌رو (نوبت ضروری باقی نمانده؛ مرور اختیاری)";
+    html += `<div class="sec-header">
+      <span class="sec-title">${label}</span>
+      <span class="sec-badge">نمایش ${toFa(visibleLong.length)} از ${toFa(totalLongAvailable)}</span>
+    </div>`;
+    html += visibleLong.map(item => buildUnitCardHTML(item.uid, item.ds)).join("");
+  }
+
+  if (!html) {
+    html = `<div class="card empty-state">
+      <div class="empty-icon">🌿</div>
+      <h3>موردی در این فیلتر باقی نمانده است</h3>
+      <p>مرورهای امروزتان ثبت شده یا هنوز زمان نوبت بعدی نرسیده است.</p>
+    </div>`;
+  }
+
+  container.innerHTML = html;
+  moreWrap.style.display = hasMore ? "block" : "none";
+}
+
+function buildUnitCardHTML(uid, daysSince) {
+  const meta = UNIT_META[uid];
+  const u = state.units[uid];
+  const lvlName = u.level === 1 ? "بازحفظ" : (u.level === 2 ? "مرور فعال" : "ملکه");
+  const statusInfo = u.level === 1
+    ? `پله ${toFa(u.step + 1)} از ۵ (${LADDER_LABELS[u.step]})`
+    : `دوره ${toFa(u.interval)} روزه`;
+  const recencyInfo = daysSince === null ? "اولین مرور در سیستم"
+    : (daysSince === 0 ? "مرور امروز" : `${toFa(daysSince)} روز از آخرین مرور`);
+
+  const activeCycle = Math.max(5, Number(state.settings.activeCycle) || 10);
+  const masterCycle = Math.max(15, Number(state.settings.masterCycle) || 30);
+  const masterMax = Math.max(masterCycle + 15, 45);
+
+  let goodHint = "", midHint = "", weakHint = "";
+  if (u.level === 1) {
+    goodHint = u.step >= 4 ? "← مرور فعال" : `← پله ${toFa(u.step + 2)}`;
+    midHint = "تکرار پله";
+    weakHint = "مرور فردا";
+  } else if (u.level === 2) {
+    if (u.interval >= masterCycle) goodHint = "← ملکه";
+    else {
+      const next = u.interval < activeCycle ? activeCycle
+        : (u.interval < Math.round(activeCycle * 1.4) ? Math.round(activeCycle * 1.4)
+        : (u.interval < Math.round(activeCycle * 2.1) ? Math.round(activeCycle * 2.1) : masterCycle));
+      goodHint = `${toFa(next)} روز بعد`;
+    }
+    midHint = `${toFa(activeCycle)} روز بعد`;
+    weakHint = "۳ روز بعد";
+  } else {
+    goodHint = `${toFa(masterMax)} روز بعد`;
+    midHint = `${toFa(Math.max(14, Math.round(masterCycle * 0.7)))} روز بعد`;
+    weakHint = "← فعال (۵ روز)";
+  }
+
+  const sharedBadge = meta.isShared ? `<span class="shared-badge">بخشی از صفحه مشترک</span>` : "";
+  const noteHtml = u.note ? `<div class="pc-note-box">📝 ${escapeHtml(u.note)}</div>` : "";
+
+  return `
+    <div class="page-card lvl-${u.level}">
+      <div class="pc-head">
+        <div class="pc-main">
+          <div class="pc-page-row">
+            <span class="pc-page-num">صفحه ${toFa(meta.page)}</span>
+            <span class="pc-surah">سوره ${meta.surahName}</span>
+            ${sharedBadge}
+          </div>
+          <div class="pc-meta">
+            <span class="pill pill-${u.level}">${lvlName}</span>
+            <span>جزء ${toFa(meta.juz)}</span>
+            <span>• ${statusInfo}</span>
+            <span>• ${recencyInfo}</span>
+          </div>
+        </div>
+        <button class="pc-edit-btn" onclick="openUnitModal('${uid}')">ویرایش</button>
+      </div>
+      ${noteHtml}
+      <div class="action-row">
+        <button class="act-btn act-good" onclick="recordReview('${uid}', 'good')">
+          <span>روان و عالی</span>
+          <small>${goodHint}</small>
+        </button>
+        <button class="act-btn act-mid" onclick="recordReview('${uid}', 'mid')">
+          <span>متوسط</span>
+          <small>${midHint}</small>
+        </button>
+        <button class="act-btn act-weak" onclick="recordReview('${uid}', 'weak')">
+          <span>لغزش / ترمیم</span>
+          <small>${weakHint}</small>
+        </button>
+      </div>
+    </div>`;
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+}
+
+function getBulkTimingMode() {
+  const checked = document.querySelector('input[name="bulkTiming"]:checked');
+  return checked ? checked.value : "smart";
+}
+
+function assignUnitsBulk(unitIds, targetLevel, labelText) {
+  saveUndoPoint();
+  const today = getTodayStr();
+  const timing = getBulkTimingMode();
+  const activeCycle = Math.max(5, Number(state.settings.activeCycle) || 10);
+  const masterCycle = Math.max(15, Number(state.settings.masterCycle) || 30);
+
+  for (const uid of unitIds) {
+    const u = state.units[uid];
+    u.level = targetLevel;
+    if (targetLevel === 0) {
+      u.step = 0; u.interval = activeCycle;
+    } else if (targetLevel === 1) {
+      u.step = 0; u.interval = 0; u.lastReview = null;
+    } else if (targetLevel === 2) {
+      u.step = 0; u.interval = activeCycle;
+      u.lastReview = (timing === "fresh") ? today : null;
+    } else if (targetLevel === 3) {
+      u.step = 0; u.interval = masterCycle;
+      u.lastReview = (timing === "ready") ? null : today;
+    }
+  }
+
+  saveState();
+  const lvlNames = ["خارج از چرخه", "بازحفظ (سطح ۱)", "مرور فعال (سطح ۲)", "ملکه (سطح ۳)"];
+  renderSurahList();
+  renderJuzGrids();
+  renderPageGrid();
+  showToast(`${labelText} (${toFa(unitIds.length)} بخش) ← ${lvlNames[targetLevel]}`, true);
+}
+
+function renderSurahList() {
+  const q = normalizeArFa(document.getElementById("surahSearch").value);
+  const filtered = SURAHS.filter(s => {
+    if (!q) return true;
+    return normalizeArFa(s.name).includes(q) || String(s.id) === q || toFa(s.id) === q;
+  });
+
+  const html = filtered.map(s => {
+    const uids = SURAH_UNITS[s.id];
+    const counts = [0, 0, 0, 0];
+    for (const uid of uids) counts[state.units[uid].level]++;
+    const uniformLvl = counts.findIndex(c => c === uids.length);
+    const rangeTxt = s.start === s.end ? `ص ${toFa(s.start)}` : `ص ${toFa(s.start)} تا ${toFa(s.end)} (${toFa(uids.length)} ص)`;
+
+    return `
+      <div class="surah-item">
+        <div class="surah-top">
+          <span class="surah-name">${toFa(s.id)}. سوره ${s.name}</span>
+          <span class="surah-range">${rangeTxt}</span>
+        </div>
+        <div class="surah-actions">
+          <button class="mini-lvl m3 ${uniformLvl===3?'is-active':''}" onclick="assignSurah(${s.id}, 3)">ملکه</button>
+          <button class="mini-lvl m2 ${uniformLvl===2?'is-active':''}" onclick="assignSurah(${s.id}, 2)">فعال</button>
+          <button class="mini-lvl m1 ${uniformLvl===1?'is-active':''}" onclick="assignSurah(${s.id}, 1)">بازحفظ</button>
+          <button class="mini-lvl m0 ${uniformLvl===0?'is-active':''}" onclick="assignSurah(${s.id}, 0)">خارج</button>
+        </div>
+      </div>`;
+  }).join("");
+
+  document.getElementById("surahListContainer").innerHTML = html || `<div style="text-align:center; padding:16px; color:var(--text-muted);">سوره‌ای با این نام پیدا نشد.</div>`;
+}
+
+function assignSurah(surahId, lvl) {
+  const s = SURAHS.find(x => x.id === surahId);
+  if (!s) return;
+  assignUnitsBulk(SURAH_UNITS[surahId], lvl, `سوره ${s.name}`);
+}
+
+function buildJuzGridHTML() {
+  let html = "";
+  for (let j = 1; j <= 30; j++) {
+    const [sp, ep] = getJuzRange(j);
+    const uids = getJuzUnits(j);
+    const total = uids.length;
+    let c1 = 0, c2 = 0, c3 = 0;
+    for (const uid of uids) {
+      const lv = state.units[uid].level;
+      if (lv === 1) c1++; else if (lv === 2) c2++; else if (lv === 3) c3++;
+    }
+    const inCycle = c1 + c2 + c3;
+    html += `
+      <div class="juz-card" onclick="openJuzModal(${j})">
+        <div class="juz-title">جزء ${toFa(j)}</div>
+        <div class="juz-pages">ص ${toFa(sp)}–${toFa(ep)} (${toFa(inCycle)}/${toFa(total)})</div>
+        <div class="stacked-bar">
+          <div class="sb-3" style="width:${(c3/total)*100}%"></div>
+          <div class="sb-2" style="width:${(c2/total)*100}%"></div>
+          <div class="sb-1" style="width:${(c1/total)*100}%"></div>
+        </div>
+      </div>`;
+  }
+  return html;
+}
+function renderJuzGrids() {
+  const s1 = document.getElementById("setupJuzGrid");
+  if (s1) s1.innerHTML = buildJuzGridHTML();
+  const s2 = document.getElementById("statsJuzGrid");
+  if (s2) s2.innerHTML = buildJuzGridHTML();
+}
+
+function openJuzModal(j) {
+  activeJuzModal = j;
+  const [sp, ep] = getJuzRange(j);
+  const uids = getJuzUnits(j);
+  let c1=0, c2=0, c3=0;
+  for (const uid of uids) {
+    if (state.units[uid].level===1) c1++;
+    if (state.units[uid].level===2) c2++;
+    if (state.units[uid].level===3) c3++;
+  }
+  document.getElementById("jmTitle").textContent = `مدیریت جزء ${toFa(j)}`;
+  document.getElementById("jmInfo").textContent =
+    `صفحات ${toFa(sp)} تا ${toFa(ep)} (${toFa(uids.length)} بخش) — ملکه: ${toFa(c3)} | فعال: ${toFa(c2)} | بازحفظ: ${toFa(c1)}`;
+  document.getElementById("juzModal").classList.add("open");
+}
+
+function applyJuzBulk(lvl) {
+  closeModal("juzModal");
+  assignUnitsBulk(getJuzUnits(activeJuzModal), lvl, `جزء ${toFa(activeJuzModal)}`);
+  renderStats();
+}
+
+function openJuzInGrid() {
+  closeModal("juzModal");
+  switchTab("setup");
+  const pagesBtn = document.querySelectorAll(".subtab")[2];
+  switchSetupMode("pages", pagesBtn);
+  document.getElementById("gridJuzFilter").value = String(activeJuzModal);
+  document.getElementById("gridLvlFilter").value = "all";
+  renderPageGrid();
+}
+
+function applyRangeLevel(lvl) {
+  let s = parseInt(document.getElementById("rangeStart").value, 10);
+  let e = parseInt(document.getElementById("rangeEnd").value, 10);
+  if (isNaN(s) && isNaN(e)) { showToast("لطفاً شماره صفحه شروع و پایان را وارد کنید.", false); return; }
+  if (isNaN(e)) e = s;
+  if (isNaN(s)) s = e;
+  s = Math.max(1, Math.min(604, s));
+  e = Math.max(1, Math.min(604, e));
+  if (s > e) [s, e] = [e, s];
+  const uids = [];
+  for (let p = s; p <= e; p++) {
+    for (const uid of PAGE_UNITS[p]) uids.push(uid);
+  }
+  assignUnitsBulk(uids, lvl, s === e ? `صفحه ${toFa(s)}` : `صفحات ${toFa(s)} تا ${toFa(e)}`);
+}
+
+function populateJuzFilter() {
+  const sel = document.getElementById("gridJuzFilter");
+  sel.innerHTML = `<option value="30">جزء ۳۰ (ص ۵۸۲ تا ۶۰۴)</option>`;
+  for (let j = 1; j <= 29; j++) {
+    const [sp, ep] = getJuzRange(j);
+    sel.innerHTML += `<option value="${j}">جزء ${toFa(j)} (ص ${toFa(sp)} تا ${toFa(ep)})</option>`;
+  }
+  sel.innerHTML += `<option value="all">نمایش کل ۶۰۴ صفحه</option>`;
+  sel.value = "1";
+}
+
+function renderPageGrid() {
+  const jVal = document.getElementById("gridJuzFilter").value;
+  const lVal = document.getElementById("gridLvlFilter").value;
+  let sp = 1, ep = 604;
+  if (jVal !== "all") [sp, ep] = getJuzRange(Number(jVal));
+
+  let html = "";
+  for (let p = sp; p <= ep; p++) {
+    const uids = PAGE_UNITS[p];
+    const levels = uids.map(id => state.units[id].level);
+    if (lVal !== "all" && !levels.includes(Number(lVal))) continue;
+
+    const uniqueLvls = Array.from(new Set(levels));
+    let cls = "c0";
+    if (uniqueLvls.length === 1) cls = `c${uniqueLvls[0]}`;
+    else cls = "cmixed";
+
+    const hasNote = uids.some(id => state.units[id].note);
+    const dotNote = hasNote ? `<span class="note-dot"></span>` : "";
+    const surahLabel = uids.length > 1
+      ? `${UNIT_META[uids[0]].surahName} +${toFa(uids.length - 1)}`
+      : UNIT_META[uids[0]].surahName;
+    const sharedDots = uids.length > 1
+      ? `<div class="pg-dots">${levels.map(l => `<span class="pg-dot d${l}"></span>`).join("")}</div>`
+      : "";
+
+    html += `
+      <div class="pg-cell ${cls}" onclick="onGridPageClick(${p})">
+        ${dotNote}
+        <span class="pn">${toFa(p)}</span>
+        <span class="ps">${surahLabel}</span>
+        ${sharedDots}
+      </div>`;
+  }
+  document.getElementById("pageGridContainer").innerHTML = html || `<div style="grid-column:1/-1; text-align:center; padding:16px; color:var(--text-muted);">صفحه‌ای با این فیلتر یافت نشد.</div>`;
+}
+
+function onGridPageClick(p) {
+  const uids = PAGE_UNITS[p];
+  if (uids.length === 1) openUnitModal(uids[0]);
+  else openSharedPageModal(p);
+}
+
+function openSharedPageModal(p) {
+  const uids = PAGE_UNITS[p];
+  const lvlNames = ["خارج از چرخه", "بازحفظ", "مرور فعال", "ملکه"];
+  document.getElementById("spmTitle").textContent = `صفحه ${toFa(p)} (مشترک بین ${toFa(uids.length)} سوره)`;
+  document.getElementById("spmList").innerHTML = uids.map(uid => {
+    const meta = UNIT_META[uid];
+    const u = state.units[uid];
+    return `
+      <div class="shared-unit-row" onclick="closeModal('sharedPageModal'); openUnitModal('${uid}')">
+        <div>
+          <div style="font-weight:800; font-size:0.93rem;">سوره ${meta.surahName}</div>
+          <div style="font-size:0.75rem; color:var(--text-muted);">
+            ${u.note ? '📝 ' + escapeHtml(u.note) : 'برای تغییر سطح یا یادداشت لمس کنید'}
+          </div>
+        </div>
+        <span class="pill pill-${u.level}">${lvlNames[u.level]}</span>
+      </div>`;
+  }).join("");
+  document.getElementById("sharedPageModal").classList.add("open");
+}
+
+function openUnitModal(uid) {
+  editingUid = uid;
+  const meta = UNIT_META[uid];
+  const u = state.units[uid];
+  document.getElementById("umTitle").textContent = `صفحه ${toFa(meta.page)} — سوره ${meta.surahName}`;
+  document.getElementById("umSub").textContent =
+    `جزء ${toFa(meta.juz)}${meta.isShared ? ' • صفحه مشترک (مستقل)' : ''} • آخرین مرور: ${u.lastReview ? formatJalali(u.lastReview) : "ثبت نشده"} • کل مرورها: ${toFa(u.count || 0)} بار`;
+  document.getElementById("umNote").value = u.note || "";
+  document.getElementById("umLadderStep").value = String(u.step || 0);
+  document.getElementById("umInterval").value = u.interval || state.settings.activeCycle;
+  document.getElementById("umReadySelect").value = "keep";
+  setModalLevel(u.level, false);
+  document.getElementById("unitModal").classList.add("open");
+}
+
+function setModalLevel(lvl, adjustDefault = true) {
+  modalSelectedLevel = lvl;
+  [0,1,2,3].forEach(i => {
+    document.getElementById("umBtn" + i).style.outline = i === lvl ? "2.5px solid var(--text)" : "none";
+  });
+  document.getElementById("umLadderRow").style.display = lvl === 1 ? "block" : "none";
+  document.getElementById("umIntervalRow").style.display = (lvl === 2 || lvl === 3) ? "block" : "none";
+  if (adjustDefault) {
+    if (lvl === 2) document.getElementById("umInterval").value = state.settings.activeCycle;
+    if (lvl === 3) document.getElementById("umInterval").value = state.settings.masterCycle;
+  }
+}
+
+function saveUnitModal() {
+  if (!editingUid) return;
+  saveUndoPoint();
+  const u = state.units[editingUid];
+  const oldLvl = u.level;
+  u.level = modalSelectedLevel;
+  u.note = document.getElementById("umNote").value.trim();
+
+  if (u.level === 1) {
+    u.step = Number(document.getElementById("umLadderStep").value) || 0;
+    u.interval = LADDER_GAPS[u.step];
+    if (oldLvl !== 1) u.lastReview = null;
+  } else if (u.level === 2 || u.level === 3) {
+    u.step = 0;
+    const iv = parseInt(document.getElementById("umInterval").value, 10);
+    u.interval = Math.max(1, Math.min(90, isNaN(iv) ? state.settings.activeCycle : iv));
+    const readyMode = document.getElementById("umReadySelect").value;
+    if (readyMode === "now") u.lastReview = null;
+    else if (readyMode === "today") u.lastReview = getTodayStr();
+    else if (oldLvl !== u.level && u.level === 3 && !u.lastReview) u.lastReview = getTodayStr();
+  } else {
+    u.step = 0;
+  }
+
+  saveState();
+  closeModal("unitModal");
+  renderAll();
+  const meta = UNIT_META[editingUid];
+  showToast(`تغییرات ص ${toFa(meta.page)} (${meta.surahName}) ذخیره شد.`, true);
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+function renderStats() {
+  const st = computeStats();
+  document.getElementById("stTotalActive").textContent = toFa(st.totalInCycle);
+  document.getElementById("stDailyQuota").textContent = toFa(st.target);
+  document.getElementById("stLvl3").textContent = toFa(st.c3);
+  document.getElementById("stLvl2").textContent = toFa(st.c2);
+  document.getElementById("stLvl1").textContent = toFa(st.c1);
+
+  const today = getTodayStr();
+  const days = [];
+  let sum7 = 0, maxDay = 1;
+  for (let i = 6; i >= 0; i--) {
+    const ds = shiftDateStr(today, -i);
+    const cnt = (state.history[ds] || []).length;
+    sum7 += cnt;
+    if (cnt > maxDay) maxDay = cnt;
+    const [y, m, d] = ds.split("-").map(Number);
+    const wd = new Date(y, m - 1, d).getDay();
+    days.push({ label: i === 0 ? "امروز" : FA_WEEKDAYS[wd].slice(0, 3), cnt });
+  }
+  document.getElementById("stReviews7d").textContent = toFa(sum7);
+  document.getElementById("weekChart").innerHTML = days.map(d => {
+    const h = Math.max(6, Math.round((d.cnt / maxDay) * 72));
+    return `<div class="wc-col">
+      <span class="wc-num">${toFa(d.cnt)}</span>
+      <div class="wc-bar" style="height:${d.cnt===0?4:h}px; opacity:${d.cnt===0?0.25:1}"></div>
+      <span class="wc-day">${d.label}</span>
+    </div>`;
+  }).join("");
+
+  renderJuzGrids();
+}
+
+function renderSettingsUI() {
+  document.getElementById("setDailyCap").value = state.settings.dailyCap;
+  document.getElementById("setActiveCycle").value = state.settings.activeCycle;
+  document.getElementById("setMasterCycle").value = state.settings.masterCycle;
+}
+function saveSettingsFromUI() {
+  state.settings.dailyCap = Math.max(0, Math.min(100, parseInt(document.getElementById("setDailyCap").value, 10) || 0));
+  state.settings.activeCycle = Math.max(5, Math.min(30, parseInt(document.getElementById("setActiveCycle").value, 10) || 10));
+  state.settings.masterCycle = Math.max(15, Math.min(90, parseInt(document.getElementById("setMasterCycle").value, 10) || 30));
+  saveState();
+  showToast("تنظیمات ذخیره شد.", false);
+}
+
+function exportCSV() {
+  const lvlNames = ["خارج از چرخه", "بازحفظ (۵ پله‌ای)", "مرور فعال", "ملکه"];
+  const rows = [
+    ["شماره صفحه", "جزء", "سوره", "نوع صفحه", "سطح تسلط", "پله بازحفظ", "دوره مرور (روز)", "آخرین مرور (شمسی)", "تعداد کل مرور", "یادداشت متشابهات"]
+  ];
+  for (const uid of UNITS) {
+    const u = state.units[uid];
+    const meta = UNIT_META[uid];
+    rows.push([
+      meta.page,
+      meta.juz,
+      meta.surahName,
+      meta.isShared ? "مشترک" : "مستقل",
+      lvlNames[u.level],
+      u.level === 1 ? `${u.step + 1} از 5 (${LADDER_LABELS[u.step]})` : "-",
+      u.level === 0 ? 0 : (u.level === 1 ? LADDER_GAPS[u.step] : u.interval),
+      u.lastReview ? formatJalali(u.lastReview, false) : "",
+      u.count || 0,
+      u.note || ""
+    ]);
+  }
+  const csvContent = "\uFEFF" + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+  downloadBlob(csvContent, `hafezyar-v2-excel-${formatJalali(getTodayStr(), false).replace(/\//g,"-")}.csv`, "text/csv;charset=utf-8;");
+  showToast("فایل اکسل (CSV) آماده دانلود شد.", false);
+}
+
+function buildCompactBackup() {
+  const activeUnits = {};
+  for (const uid of UNITS) {
+    const u = state.units[uid];
+    if (u.level !== 0 || u.count > 0 || u.note) activeUnits[uid] = u;
+  }
+  return JSON.stringify({
+    version: 2,
+    settings: state.settings,
+    units: activeUnits,
+    history: state.history
+  });
+}
+
+function exportJSON() {
+  downloadBlob(buildCompactBackup(), `hafezyar-v2-backup-${formatJalali(getTodayStr(), false).replace(/\//g,"-")}.json`, "application/json;charset=utf-8;");
+  showToast("فایل پشتیبان JSON ذخیره شد.", false);
+}
+
+function copyTextBackup() {
+  const txt = buildCompactBackup();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt)
+      .then(() => showToast("متن پشتیبان کپی شد! می‌توانید در پیام‌های ذخیره شده یا یادداشت گوشی نگه دارید.", false))
+      .catch(() => fallbackCopy(txt));
+  } else {
+    fallbackCopy(txt);
+  }
+}
+function fallbackCopy(txt) {
+  const ta = document.createElement("textarea");
+  ta.value = txt;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); showToast("متن پشتیبان کپی شد.", false); }
+  catch (e) { showToast("کپی خودکار انجام نشد؛ از دکمه دانلود JSON استفاده کنید.", false); }
+  document.body.removeChild(ta);
+}
+
+function openPasteModal() {
+  document.getElementById("pasteBackupInput").value = "";
+  document.getElementById("pasteModal").classList.add("open");
+}
+
+function restoreFromPastedText() {
+  const raw = document.getElementById("pasteBackupInput").value.trim();
+  if (!raw) { showToast("متنی وارد نشده است.", false); return; }
+  try {
+    const parsed = JSON.parse(raw);
+    if (!parsed.units && !parsed.pages) throw new Error("invalid");
+    saveUndoPoint();
+    state = hydrateState(parsed);
+    saveState();
+    applyTheme();
+    renderAll();
+    closeModal("pasteModal");
+    showToast("اطلاعات از متن پشتیبان با موفقیت بازیابی شد.", true);
+  } catch (e) {
+    showToast("متن پشتیبان معتبر نیست.", false);
+  }
+}
+
+function importJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (!parsed.units && !parsed.pages) throw new Error("invalid");
+      saveUndoPoint();
+      state = hydrateState(parsed);
+      saveState();
+      applyTheme();
+      renderAll();
+      showToast("پشتیبان با موفقیت بازیابی شد.", true);
+    } catch (err) {
+      showToast("فایل انتخاب‌شده معتبر نیست.", false);
+    }
+    event.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+function downloadBlob(content, filename, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 300);
+}
+
+function loadSampleData() {
+  saveUndoPoint();
+  const today = getTodayStr();
+  // 1. Surah Al-Waqi'ah (id 56) -> Mastered (without touching Rahman on 534 or Hadid on 537!)
+  for (const uid of SURAH_UNITS[56]) {
+    state.units[uid] = { level: 3, step: 0, interval: 30, lastReview: today, count: 1, note: uid === "534_56" ? "سوره واقعه — ملکه مستقل" : "" };
+  }
+  // 2. Shared page 587: Al-Infitar (82) Mastered, Al-Mutaffifin (83) Re-memorize!
+  state.units["587_82"] = { level: 3, step: 0, interval: 30, lastReview: today, count: 1, note: "انفطار ملکه است" };
+  for (const uid of SURAH_UNITS[83]) {
+    state.units[uid] = { level: 1, step: 0, interval: 0, lastReview: null, count: 0, note: uid === "587_83" ? "مطففین نیاز به بازحفظ" : "" };
+  }
+  // 3. Page 3 Mastered, Page 4 Re-memorize
+  state.units["3_2"] = { level: 3, step: 0, interval: 30, lastReview: today, count: 1, note: "صفحه ۳ ملکه" };
+  state.units["4_2"] = { level: 1, step: 0, interval: 0, lastReview: null, count: 0, note: "صفحه ۴ بازحفظ ۵ پله‌ای" };
+  // 4. Surah An-Naba & An-Nazi'at -> Active
+  for (const sid of [78, 79]) {
+    for (const uid of SURAH_UNITS[sid]) {
+      state.units[uid] = { level: 2, step: 0, interval: 10, lastReview: null, count: 0, note: "" };
+    }
+  }
+
+  saveState();
+  renderAll();
+  switchTab("today");
+  showToast("نمونه آزمایشی بارگذاری شد (واقعه و انفطار: ملکه | مطففین و ص ۴: بازحفظ)", true);
+}
+
+function resetAllData() {
+  if (!confirm("آیا مطمئن هستید؟ تمام اطلاعات مرور و یادداشت‌ها پاک می‌شود.")) return;
+  saveUndoPoint();
+  const dark = state.settings.dark;
+  state = createDefaultState();
+  state.settings.dark = dark;
+  saveState();
+  renderAll();
+  showToast("همه داده‌ها پاک شد.", true);
+}
+
+function renderAll() {
+  renderToday();
+  renderSurahList();
+  renderJuzGrids();
+  renderPageGrid();
+  renderStats();
+  renderSettingsUI();
+}
+
+// Register PWA Service Worker if hosted on HTTPS (silently ignored on single-file setups)
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+
+(function init() {
+  const today = getTodayStr();
+  const [y, m, d] = today.split("-").map(Number);
+  const wd = FA_WEEKDAYS[new Date(y, m - 1, d).getDay()];
+  document.getElementById("headerDate").textContent = `${wd} ${formatJalali(today)} • نسخه ۲ (صفحه–سوره)`;
+  applyTheme();
+  populateJuzFilter();
+  renderAll();
+})();
+</script>
+</body>
+</html>
