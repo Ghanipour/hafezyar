@@ -1,4 +1,5 @@
 {
+  "id": "./",
   "name": "حافظ‌یار قرآن — مرور هوشمند مصحف",
   "short_name": "حافظ‌یار قرآن",
   "description": "سیستم سبک، آفلاین و هوشمند مرور ۶۰۴ صفحه قرآن با تفکیک صفحه–سوره",
@@ -10,12 +11,23 @@
   "theme_color": "#14532D",
   "lang": "fa",
   "dir": "rtl",
+  "categories": [
+    "education",
+    "books",
+    "productivity"
+  ],
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%2314532D'/%3E%3Cpath d='M48 52h39c9 0 15 6 15 15v78c-6-6-15-9-24-9H48V52zm96 0h-39c-9 0-15 6-15 15v78c6-6 15-9 24-9h30V52z' fill='%23FEF3C7'/%3E%3C/svg%3E",
-      "sizes": "192x192",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='108' fill='%2314532D'/%3E%3Cpath d='M128 138h104c24 0 40 16 40 40v208c-16-16-40-24-64-24h-80V138zm256 0H280c-24 0-40 16-40 40v208c16-16 40-24 64-24h80V138z' fill='%23FEF3C7'/%3E%3C/svg%3E",
+      "sizes": "192x192 512x512",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' fill='%2314532D'/%3E%3Cpath d='M48 52h39c9 0 15 6 15 15v78c-6-6-15-9-24-9H48V52zm96 0h-39c-9 0-15 6-15 15v78c6-6 15-9 24-9h30V52z' fill='%23FEF3C7'/%3E%3C/svg%3E",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
     }
   ]
 }

@@ -2,35 +2,40 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#14532D">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" id="metaThemeColor" content="#14532D">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="حافظ‌یار قرآن">
+<meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2314532D'/%3E%3Cpath d='M32 34h26c6 0 10 4 10 10v52c-4-4-10-6-16-6H32V34zm64 0H70c-6 0-10 4-10 10v52c4-4 10-6 16-6h20V34z' fill='%23FEF3C7'/%3E%3C/svg%3E">
-<title>حافظ‌یار قرآن (نسخه ۲.۱) | مدیریت هوشمند مرور قرآن</title>
+<title>حافظ‌یار قرآن (نسخه ۲.۲) | مدیریت هوشمند مرور قرآن</title>
 <style>
   :root {
     --bg: #F6F4EE;
     --surface: #FFFFFF;
     --surface-2: #F0ECE1;
     --text: #1C2520;
-    --text-muted: #5C6B63;
+    --text-muted: #55645C;
     --border: #E2DDD0;
     --primary: #14532D;
     --primary-light: #166534;
     --primary-soft: #E6F4EA;
-    --gold: #B45309;
+    --gold: #9A4A07;
     --gold-soft: #FEF3C7;
     --teal: #0F766E;
     --teal-soft: #CCFBF1;
     --rose: #B91C1C;
     --rose-soft: #FEE2E2;
-    --slate: #64748B;
+    --slate: #526277;
     --slate-soft: #F1F5F9;
     --shadow: 0 2px 10px rgba(20, 40, 28, 0.06);
     --radius: 16px;
     --nav-h: 68px;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
   }
 
   [data-theme="dark"] {
@@ -38,23 +43,30 @@
     --surface: #18231D;
     --surface-2: #213028;
     --text: #EEF3EF;
-    --text-muted: #9CB0A5;
+    --text-muted: #A4B8AD;
     --border: #2A3D33;
     --primary: #22C55E;
     --primary-light: #16A34A;
-    --primary-soft: rgba(34, 197, 94, 0.14);
+    --primary-soft: rgba(34, 197, 94, 0.15);
     --gold: #F59E0B;
     --gold-soft: rgba(245, 158, 11, 0.16);
     --teal: #2DD4BF;
-    --teal-soft: rgba(45, 212, 191, 0.14);
+    --teal-soft: rgba(45, 212, 191, 0.15);
     --rose: #F87171;
-    --rose-soft: rgba(248, 113, 113, 0.14);
+    --rose-soft: rgba(248, 113, 113, 0.15);
     --slate: #94A3B8;
-    --slate-soft: rgba(148, 163, 184, 0.14);
+    --slate-soft: rgba(148, 163, 184, 0.15);
     --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
   }
 
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    overscroll-behavior-y: contain;
+  }
 
   body {
     margin: 0;
@@ -63,8 +75,21 @@
     background: var(--bg);
     color: var(--text);
     line-height: 1.6;
-    padding-bottom: calc(var(--nav-h) + 24px);
+    padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 24px);
     min-height: 100vh;
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, .nav-btn, .chip, .juz-card, .pg-cell, .shared-unit-row, .done-tag {
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
   }
 
   .topbar {
@@ -73,8 +98,9 @@
     z-index: 40;
     background: var(--primary);
     color: #fff;
-    padding: 14px 16px 12px;
+    padding: calc(12px + var(--safe-top)) 14px 12px;
     box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+    user-select: none;
   }
   [data-theme="dark"] .topbar {
     background: #132A1E;
@@ -86,31 +112,37 @@
     align-items: center;
     max-width: 720px;
     margin: 0 auto;
-    gap: 10px;
+    gap: 8px;
   }
-  .brand h1 { margin: 0; font-size: 1.12rem; font-weight: 800; }
-  .brand .date-sub { font-size: 0.76rem; opacity: 0.88; margin-top: 2px; }
+  .brand { min-width: 0; }
+  .brand h1 { margin: 0; font-size: 1.1rem; font-weight: 800; line-height: 1.3; }
+  .brand .date-sub { font-size: 0.74rem; opacity: 0.9; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .icon-btn {
     background: rgba(255,255,255,0.16);
     border: none;
     color: #fff;
     border-radius: 12px;
-    padding: 8px 11px;
-    font-size: 0.85rem;
+    min-height: 40px;
+    min-width: 40px;
+    padding: 0 11px;
+    font-size: 0.84rem;
+    font-weight: 700;
     cursor: pointer;
     font-family: inherit;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 5px;
     flex-shrink: 0;
   }
-  .icon-btn:active { transform: scale(0.96); }
+  .icon-btn:active { transform: scale(0.95); }
 
   .container { max-width: 720px; margin: 0 auto; padding: 14px 14px 10px; }
 
   .tab-panel { display: none; }
-  .tab-panel.active { display: block; animation: fadeIn 0.18s ease; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .tab-panel.active { display: block; animation: fadeIn 0.16s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
   .card {
     background: var(--surface);
@@ -121,10 +153,27 @@
     box-shadow: var(--shadow);
   }
 
+  .backup-banner {
+    background: var(--gold-soft);
+    border: 1px solid rgba(180, 83, 9, 0.28);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.8rem;
+  }
+  .backup-banner-text { line-height: 1.45; }
+  .backup-banner-text strong { color: var(--gold); display: block; font-size: 0.83rem; }
+  .backup-banner-btns { display: flex; gap: 6px; flex-shrink: 0; }
+
   .progress-card { background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%); }
   .progress-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; gap: 8px; }
-  .progress-title { font-weight: 700; font-size: 0.95rem; }
-  .progress-num { font-size: 0.9rem; font-weight: 700; color: var(--primary); }
+  .progress-title { font-weight: 800; font-size: 0.95rem; }
+  .progress-num { font-size: 0.9rem; font-weight: 800; color: var(--primary); }
   .progress-bar-wrap { height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 8px; }
   .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #16A34A, #14532D); border-radius: 999px; transition: width 0.35s ease; }
   [data-theme="dark"] .progress-bar-fill { background: linear-gradient(90deg, #4ADE80, #16A34A); }
@@ -137,19 +186,20 @@
     background: var(--surface);
     border: 1px solid var(--border);
     color: var(--text-muted);
-    padding: 6px 11px;
+    min-height: 36px;
+    padding: 6px 12px;
     border-radius: 999px;
-    font-size: 0.78rem;
+    font-size: 0.79rem;
     font-family: inherit;
     cursor: pointer;
-    font-weight: 600;
+    font-weight: 700;
   }
   .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
   [data-theme="dark"] .chip.active { color: #091A10; }
 
   .sec-header { display: flex; justify-content: space-between; align-items: center; margin: 16px 2px 8px; }
   .sec-title { font-size: 0.9rem; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 6px; }
-  .sec-badge { font-size: 0.73rem; padding: 2px 9px; border-radius: 999px; background: var(--surface-2); color: var(--text-muted); font-weight: 700; }
+  .sec-badge { font-size: 0.74rem; padding: 2px 9px; border-radius: 999px; background: var(--surface-2); color: var(--text-muted); font-weight: 700; }
 
   .page-card {
     background: var(--surface);
@@ -158,18 +208,26 @@
     padding: 13px 14px;
     margin-bottom: 10px;
     box-shadow: var(--shadow);
+    content-visibility: auto;
+    contain-intrinsic-size: 150px;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+  .page-card.is-leaving {
+    opacity: 0;
+    transform: translateX(-18px) scale(0.98);
+    pointer-events: none;
   }
   .page-card.lvl-1 { border-right: 4px solid var(--gold); }
   .page-card.lvl-2 { border-right: 4px solid var(--teal); }
   .page-card.lvl-3 { border-right: 4px solid var(--primary); }
 
   .pc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
-  .pc-main { display: flex; flex-direction: column; gap: 3px; }
+  .pc-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
   .pc-page-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
   .pc-page-num { font-size: 1.04rem; font-weight: 800; color: var(--text); }
-  .pc-surah { font-size: 0.92rem; font-weight: 700; color: var(--primary); }
+  .pc-surah { font-size: 0.93rem; font-weight: 700; color: var(--primary); }
   .shared-badge {
-    font-size: 0.68rem;
+    font-size: 0.69rem;
     background: var(--surface-2);
     color: var(--text-muted);
     border: 1px solid var(--border);
@@ -177,9 +235,9 @@
     border-radius: 999px;
     font-weight: 700;
   }
-  .pc-meta { font-size: 0.76rem; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .pc-meta { font-size: 0.77rem; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
-  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.71rem; font-weight: 700; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
   .pill-0 { background: var(--slate-soft); color: var(--slate); }
   .pill-1 { background: var(--gold-soft); color: var(--gold); }
   .pill-2 { background: var(--teal-soft); color: var(--teal); }
@@ -190,8 +248,10 @@
     border: 1px solid var(--border);
     color: var(--text-muted);
     border-radius: 10px;
-    padding: 5px 9px;
-    font-size: 0.76rem;
+    min-height: 36px;
+    padding: 5px 11px;
+    font-size: 0.77rem;
+    font-weight: 700;
     cursor: pointer;
     font-family: inherit;
     flex-shrink: 0;
@@ -199,28 +259,31 @@
   .pc-note-box {
     background: var(--surface-2);
     border-radius: 10px;
-    padding: 6px 10px;
-    font-size: 0.78rem;
-    color: var(--text-muted);
+    padding: 7px 10px;
+    font-size: 0.8rem;
+    color: var(--text);
     margin-bottom: 9px;
-    border-right: 2px solid var(--gold);
+    border-right: 3px solid var(--gold);
+    word-break: break-word;
   }
 
   .action-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px; }
   .act-btn {
     border: 1px solid transparent;
     border-radius: 12px;
-    padding: 10px 6px;
+    min-height: 52px;
+    padding: 9px 6px;
     font-family: inherit;
     font-size: 0.83rem;
-    font-weight: 700;
+    font-weight: 800;
     cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 2px;
   }
-  .act-btn small { font-size: 0.66rem; font-weight: 500; opacity: 0.88; }
+  .act-btn small { font-size: 0.68rem; font-weight: 600; opacity: 0.9; }
   .act-btn:active { transform: scale(0.96); }
   .act-good { background: var(--primary-soft); color: var(--primary); border-color: rgba(20, 83, 45, 0.22); }
   .act-mid { background: var(--gold-soft); color: var(--gold); border-color: rgba(180, 83, 9, 0.22); }
@@ -235,9 +298,9 @@
     background: var(--surface-2);
     border: 1px solid var(--border);
     color: var(--text);
-    padding: 5px 12px;
+    padding: 6px 14px;
     border-radius: 999px;
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     font-weight: 700;
     margin-top: 4px;
   }
@@ -245,7 +308,8 @@
   .btn {
     border: none;
     border-radius: 12px;
-    padding: 11px 16px;
+    min-height: 44px;
+    padding: 10px 16px;
     font-family: inherit;
     font-size: 0.87rem;
     font-weight: 700;
@@ -259,9 +323,10 @@
   .btn-primary { background: var(--primary); color: #fff; }
   [data-theme="dark"] .btn-primary { color: #091A10; }
   .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
-  .btn-danger { background: var(--rose-soft); color: var(--rose); border: 1px solid rgba(185,28,28,0.25); }
+  .btn-danger { background: var(--rose-soft); color: var(--rose); border: 1px solid rgba(185,28,28,0.28); }
+  .btn-danger-solid { background: var(--rose); color: #fff; }
   .btn-block { width: 100%; }
-  .btn-sm { padding: 8px 12px; font-size: 0.8rem; }
+  .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 0.78rem; }
 
   .subtabs {
     display: grid;
@@ -276,7 +341,8 @@
     border: none;
     background: transparent;
     color: var(--text-muted);
-    padding: 9px 6px;
+    min-height: 40px;
+    padding: 8px 6px;
     border-radius: 10px;
     font-family: inherit;
     font-size: 0.82rem;
@@ -287,13 +353,14 @@
 
   .input, select, textarea {
     width: 100%;
-    padding: 11px 12px;
+    min-height: 44px;
+    padding: 10px 12px;
     border-radius: 12px;
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text);
     font-family: inherit;
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     outline: none;
   }
   .input:focus, select:focus, textarea:focus { border-color: var(--primary); }
@@ -304,9 +371,10 @@
   .lvl-pick-btn {
     border: 1px solid var(--border);
     border-radius: 12px;
+    min-height: 44px;
     padding: 10px 8px;
     font-family: inherit;
-    font-size: 0.81rem;
+    font-size: 0.82rem;
     font-weight: 700;
     cursor: pointer;
     text-align: center;
@@ -318,18 +386,26 @@
   .lvl-pick-btn.p1 { background: var(--gold-soft); color: var(--gold); border-color: rgba(180,83,9,0.25); }
   .lvl-pick-btn.p0 { background: var(--slate-soft); color: var(--slate); border-color: rgba(100,116,139,0.25); }
 
-  .surah-list { max-height: 440px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-  .surah-item { border: 1px solid var(--border); border-radius: 13px; padding: 10px 12px; background: var(--surface); }
-  .surah-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
+  .surah-list { max-height: 460px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; -webkit-overflow-scrolling: touch; }
+  .surah-item {
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 10px 12px;
+    background: var(--surface);
+    content-visibility: auto;
+    contain-intrinsic-size: 86px;
+  }
+  .surah-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; gap: 8px; }
   .surah-name { font-weight: 800; font-size: 0.91rem; }
   .surah-range { font-size: 0.74rem; color: var(--text-muted); }
-  .surah-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .surah-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
   .mini-lvl {
     border: 1px solid var(--border);
     border-radius: 9px;
+    min-height: 36px;
     padding: 6px 3px;
     font-family: inherit;
-    font-size: 0.71rem;
+    font-size: 0.72rem;
     font-weight: 700;
     cursor: pointer;
     background: var(--surface-2);
@@ -356,14 +432,15 @@
   .pg-cell {
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 7px 3px 6px;
+    padding: 8px 3px 6px;
+    min-height: 54px;
     text-align: center;
     cursor: pointer;
     background: var(--surface);
     position: relative;
   }
-  .pg-cell .pn { font-weight: 800; font-size: 0.85rem; display: block; line-height: 1.2; }
-  .pg-cell .ps { font-size: 0.62rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; margin-top: 2px; }
+  .pg-cell .pn { font-weight: 800; font-size: 0.86rem; display: block; line-height: 1.2; }
+  .pg-cell .ps { font-size: 0.63rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; margin-top: 2px; }
   .pg-cell.c1 { background: var(--gold-soft); border-color: rgba(180,83,9,0.35); }
   .pg-cell.c2 { background: var(--teal-soft); border-color: rgba(15,118,110,0.35); }
   .pg-cell.c3 { background: var(--primary-soft); border-color: rgba(20,83,45,0.35); }
@@ -374,12 +451,12 @@
   .pg-dot.d1 { background: var(--gold); }
   .pg-dot.d2 { background: var(--teal); }
   .pg-dot.d3 { background: var(--primary); }
-  .pg-cell .note-dot { position: absolute; top: 3px; left: 3px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+  .pg-cell .note-dot { position: absolute; top: 3px; left: 3px; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
 
   .shared-unit-row {
     border: 1px solid var(--border);
     border-radius: 13px;
-    padding: 11px 12px;
+    padding: 12px;
     margin-bottom: 9px;
     background: var(--surface-2);
     display: flex;
@@ -392,21 +469,34 @@
 
   .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
   .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; box-shadow: var(--shadow); }
-  .stat-val { font-size: 1.4rem; font-weight: 800; line-height: 1.2; }
+  .stat-val { font-size: 1.38rem; font-weight: 800; line-height: 1.2; }
   .stat-lbl { font-size: 0.75rem; color: var(--text-muted); margin-top: 3px; }
 
-  .week-chart { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; height: 110px; padding-top: 14px; }
+  .week-chart { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; height: 112px; padding-top: 14px; }
   .wc-col { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
   .wc-bar { width: 100%; max-width: 28px; background: var(--primary); border-radius: 7px 7px 3px 3px; min-height: 4px; }
   .wc-num { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); }
   .wc-day { font-size: 0.68rem; color: var(--text-muted); }
+
+  .notes-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; max-height: 300px; overflow-y: auto; }
+  .note-list-item {
+    border: 1px solid var(--border);
+    border-right: 3px solid var(--gold);
+    background: var(--surface-2);
+    border-radius: 11px;
+    padding: 9px 11px;
+    cursor: pointer;
+  }
+  .note-list-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 3px; font-size: 0.82rem; font-weight: 800; }
+  .note-list-body { font-size: 0.78rem; color: var(--text-muted); word-break: break-word; }
 
   .bottom-nav {
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
-    height: var(--nav-h);
+    height: calc(var(--nav-h) + var(--safe-bottom));
+    padding-bottom: var(--safe-bottom);
     background: var(--surface);
     border-top: 1px solid var(--border);
     display: grid;
@@ -428,14 +518,26 @@
     gap: 3px;
     cursor: pointer;
     padding: 6px 2px;
+    position: relative;
   }
   .nav-btn .ico { font-size: 1.26rem; line-height: 1; }
   .nav-btn.active { color: var(--primary); }
+  .nav-dot {
+    position: absolute;
+    top: 8px;
+    left: calc(50% - 16px);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: none;
+  }
+  .nav-dot.show { display: block; }
 
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(0, 0, 0, 0.52);
     z-index: 80;
     display: none;
     align-items: flex-end;
@@ -447,19 +549,30 @@
     width: 100%;
     max-width: 600px;
     border-radius: 22px 22px 0 0;
-    padding: 18px 16px 24px;
+    padding: 18px 16px calc(22px + var(--safe-bottom));
     max-height: 88vh;
+    max-height: 88dvh;
     overflow-y: auto;
     animation: slideUp 0.2s ease;
   }
-  @keyframes slideUp { from { transform: translateY(30px); opacity: 0.7; } to { transform: translateY(0); opacity: 1; } }
-  .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  @keyframes slideUp { from { transform: translateY(28px); opacity: 0.75; } to { transform: translateY(0); opacity: 1; } }
+  .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; }
   .sheet-head h3 { margin: 0; font-size: 1.0rem; }
-  .close-x { background: var(--surface-2); border: none; color: var(--text); width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; }
+  .close-x {
+    background: var(--surface-2);
+    border: none;
+    color: var(--text);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
 
   .toast {
     position: fixed;
-    bottom: calc(var(--nav-h) + 14px);
+    bottom: calc(var(--nav-h) + var(--safe-bottom) + 14px);
     left: 50%;
     transform: translateX(-50%) translateY(20px);
     background: #1C2520;
@@ -479,20 +592,64 @@
   }
   [data-theme="dark"] .toast { background: #EEF3EF; color: #111; }
   .toast.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
-  .toast-undo { background: #22C55E; color: #091A10; border: none; border-radius: 8px; padding: 5px 10px; font-family: inherit; font-size: 0.77rem; font-weight: 800; cursor: pointer; flex-shrink: 0; }
+  .toast-undo { background: #22C55E; color: #091A10; border: none; border-radius: 8px; min-height: 32px; padding: 5px 11px; font-family: inherit; font-size: 0.77rem; font-weight: 800; cursor: pointer; flex-shrink: 0; }
 
-  .setting-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .setting-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border); }
   .setting-row:last-child { border-bottom: none; }
   .setting-info strong { display: block; font-size: 0.87rem; }
   .setting-info small { font-size: 0.74rem; color: var(--text-muted); }
 
-  details.done-box { margin-top: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 14px; }
+  .toggle-switch {
+    position: relative;
+    width: 48px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+  .toggle-switch input { opacity: 0; width: 0; height: 0; }
+  .toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: var(--border);
+    border-radius: 999px;
+    transition: 0.2s;
+  }
+  .toggle-slider:before {
+    content: "";
+    position: absolute;
+    height: 22px;
+    width: 22px;
+    left: 3px;
+    bottom: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: 0.2s;
+  }
+  .toggle-switch input:checked + .toggle-slider { background: var(--primary); }
+  .toggle-switch input:checked + .toggle-slider:before { transform: translateX(20px); }
+
+  details.done-box { margin-top: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 11px 14px; }
   details.done-box summary { cursor: pointer; font-weight: 700; font-size: 0.85rem; color: var(--primary); }
   .done-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .done-tag { background: var(--primary-soft); color: var(--primary); padding: 4px 9px; border-radius: 9px; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+  .done-tag { background: var(--primary-soft); color: var(--primary); padding: 5px 10px; border-radius: 9px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
 
-  .timing-box { background: var(--surface-2); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; font-size: 0.79rem; }
-  .timing-box label { display: flex; align-items: center; gap: 7px; cursor: pointer; margin-top: 4px; }
+  .timing-box { background: var(--surface-2); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; font-size: 0.8rem; }
+  .timing-box label { display: flex; align-items: center; gap: 8px; cursor: pointer; margin-top: 6px; }
+
+  .sys-info-bar {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    background: var(--surface-2);
+    border-radius: 11px;
+    padding: 9px 12px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .quick-results { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; max-height: 55vh; overflow-y: auto; }
 </style>
 </head>
 <body>
@@ -501,9 +658,12 @@
   <div class="topbar-row">
     <div class="brand">
       <h1>حافظ‌یار قرآن</h1>
-      <div class="date-sub" id="headerDate">مصحف ۶۰۴ صفحه • نسخه ۲.۱ (صفحه–سوره)</div>
+      <div class="date-sub" id="headerDate">مصحف ۶۰۴ صفحه • نسخه ۲.۲ (صفحه–سوره)</div>
     </div>
-    <button class="icon-btn" id="themeToggleBtn" title="تغییر تم">🌙 شب</button>
+    <div class="topbar-actions">
+      <button class="icon-btn" onclick="openQuickJumpModal()" title="جستجوی سریع صفحه، سوره یا یادداشت" aria-label="جستجوی سریع">🔍</button>
+      <button class="icon-btn" id="themeToggleBtn" title="تغییر تم" aria-label="تغییر حالت شب و روز">🌙 شب</button>
+    </div>
   </div>
 </header>
 
@@ -511,6 +671,8 @@
 
   <!-- TAB 1: TODAY -->
   <section id="tab-today" class="tab-panel active">
+    <div id="backupReminderContainer"></div>
+
     <div class="card progress-card">
       <div class="progress-top">
         <span class="progress-title">نوبت‌دارهای امروز</span>
@@ -578,7 +740,7 @@
     <div id="setup-surah">
       <div class="card">
         <label class="form-label" for="surahSearch">جستجوی نام یا شماره سوره (مثلاً: واقعه، انفطار، مطففین)</label>
-        <input type="text" id="surahSearch" class="input" placeholder="نام سوره را بنویسید..." oninput="renderSurahList()">
+        <input type="search" id="surahSearch" class="input" placeholder="نام یا شماره سوره..." oninput="renderSurahList()">
         <div style="font-size:0.74rem; color:var(--text-muted); margin-top:6px;">
           هر سوره حتی در صفحات مشترک به‌صورت کاملاً مستقل ثبت می‌شود و به سوره مجاور آسیبی نمی‌زند.
         </div>
@@ -602,12 +764,12 @@
         <div style="font-weight:800; font-size:0.89rem; margin-bottom:8px;">تخصیص سریع یک بازه صفحه</div>
         <div class="form-row">
           <div style="flex:1">
-            <label class="form-label">از صفحه</label>
-            <input type="number" id="rangeStart" class="input" min="1" max="604" placeholder="مثلاً ۱">
+            <label class="form-label" for="rangeStart">از صفحه</label>
+            <input type="number" inputmode="numeric" id="rangeStart" class="input" min="1" max="604" placeholder="مثلاً ۱">
           </div>
           <div style="flex:1">
-            <label class="form-label">تا صفحه</label>
-            <input type="number" id="rangeEnd" class="input" min="1" max="604" placeholder="مثلاً ۲۰">
+            <label class="form-label" for="rangeEnd">تا صفحه</label>
+            <input type="number" inputmode="numeric" id="rangeEnd" class="input" min="1" max="604" placeholder="مثلاً ۲۰">
           </div>
         </div>
         <div class="lvl-grid-4">
@@ -620,8 +782,8 @@
 
       <div class="card">
         <div class="form-row" style="margin-bottom:6px;">
-          <select id="gridJuzFilter" onchange="renderPageGrid()"></select>
-          <select id="gridLvlFilter" onchange="renderPageGrid()">
+          <select id="gridJuzFilter" onchange="renderPageGrid()" aria-label="فیلتر جزء"></select>
+          <select id="gridLvlFilter" onchange="renderPageGrid()" aria-label="فیلتر سطح">
             <option value="all">همه سطوح</option>
             <option value="3">ملکه (۳)</option>
             <option value="2">مرور فعال (۲)</option>
@@ -662,13 +824,20 @@
       </div>
       <div class="stat-box">
         <div class="stat-val" id="stReviews7d">۰</div>
-        <div class="stat-lbl">مرورهای ۷ روز اخیر</div>
+        <div class="stat-lbl">مرورهای ۷ روز • <span id="stActiveDays30">۰</span> روز فعال ماه</div>
       </div>
     </div>
 
     <div class="card">
       <div style="font-weight:800; font-size:0.89rem; margin-bottom:4px;">روند مرور ۷ روز گذشته</div>
       <div class="week-chart" id="weekChart"></div>
+    </div>
+
+    <div class="card" id="notesDirectoryCard" style="display:none">
+      <details>
+        <summary id="notesDirectorySummary" style="cursor:pointer; font-weight:800; font-size:0.89rem;">📝 یادداشت‌ها و متشابهات ثبت‌شده (۰ مورد)</summary>
+        <div class="notes-list" id="notesDirectoryList"></div>
+      </details>
     </div>
 
     <div class="card">
@@ -683,14 +852,14 @@
   <!-- TAB 4: SETTINGS -->
   <section id="tab-settings" class="tab-panel">
     <div class="card">
-      <div style="font-weight:800; font-size:0.94rem; margin-bottom:6px;">تنظیمات الگوریتم مرور</div>
+      <div style="font-weight:800; font-size:0.94rem; margin-bottom:6px;">تنظیمات الگوریتم و تجربه کاربری</div>
 
       <div class="setting-row">
         <div class="setting-info">
           <strong>هدف پیشرفت روزانه</strong>
           <small>۰ = معادل کل نوبت‌دارهای امروز • عدد ثابت = هدف شخصی روزانه</small>
         </div>
-        <input type="number" id="setDailyCap" class="input" style="width:84px; text-align:center;" min="0" max="100" onchange="saveSettingsFromUI()">
+        <input type="number" inputmode="numeric" id="setDailyCap" class="input" style="width:84px; text-align:center;" min="0" max="100" onchange="saveSettingsFromUI()">
       </div>
 
       <div class="setting-row">
@@ -698,7 +867,7 @@
           <strong>دوره استاندارد مرور فعال (روز)</strong>
           <small>پیش‌فرض: ۱۰ روز</small>
         </div>
-        <input type="number" id="setActiveCycle" class="input" style="width:84px; text-align:center;" min="5" max="30" onchange="saveSettingsFromUI()">
+        <input type="number" inputmode="numeric" id="setActiveCycle" class="input" style="width:84px; text-align:center;" min="5" max="30" onchange="saveSettingsFromUI()">
       </div>
 
       <div class="setting-row">
@@ -706,28 +875,46 @@
           <strong>دوره شروع سطح ملکه (روز)</strong>
           <small>پیش‌فرض: ۳۰ روز (حداکثر تا ۴۵ روز کش می‌آید)</small>
         </div>
-        <input type="number" id="setMasterCycle" class="input" style="width:84px; text-align:center;" min="15" max="90" onchange="saveSettingsFromUI()">
+        <input type="number" inputmode="numeric" id="setMasterCycle" class="input" style="width:84px; text-align:center;" min="15" max="90" onchange="saveSettingsFromUI()">
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <strong>بازخورد لرزشی ظریف (Haptic)</strong>
+          <small>لرزش کوتاه و ملایم هنگام ثبت هر مرور روی گوشی</small>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="setHaptic" onchange="saveSettingsFromUI()">
+          <span class="toggle-slider"></span>
+        </label>
       </div>
     </div>
 
     <div class="card">
       <div style="font-weight:800; font-size:0.94rem; margin-bottom:8px;">خروجی اکسل و پشتیبان‌گیری</div>
+      <div class="sys-info-bar" id="backupStatusBar">
+        <span>آخرین پشتیبان: ثبت نشده</span>
+        <span>حافظه محلی: فعال</span>
+      </div>
       <div style="display:flex; flex-direction:column; gap:9px;">
-        <button class="btn btn-primary btn-block" onclick="exportCSV()">📊 دانلود خروجی اکسل (CSV فارسی)</button>
+        <button class="btn btn-primary btn-block" onclick="copyTextBackup()">📋 کپی متنی پشتیبان (سریع‌ترین روش روی گوشی)</button>
+        <button class="btn btn-outline btn-block" onclick="openPasteModal()">📥 بازیابی از متن پشتیبان کپی‌شده</button>
         <button class="btn btn-outline btn-block" onclick="exportJSON()">💾 دانلود فایل پشتیبان (JSON)</button>
         <label class="btn btn-outline btn-block" style="cursor:pointer;">
           📂 بازیابی از فایل پشتیبان (JSON)
-          <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+          <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importJSON(event)">
         </label>
-        <button class="btn btn-outline btn-block" onclick="copyTextBackup()">📋 کپی متنی پشتیبان (برای ذخیره در پیام‌رسان/یادداشت)</button>
-        <button class="btn btn-outline btn-block" onclick="openPasteModal()">📥 بازیابی از متن پشتیبان کپی‌شده</button>
+        <button class="btn btn-outline btn-block" onclick="exportCSV()">📊 دانلود خروجی اکسل (CSV فارسی)</button>
       </div>
     </div>
 
     <div class="card">
       <div style="font-weight:800; font-size:0.94rem; margin-bottom:8px;">بازنشانی اطلاعات</div>
       <div style="display:flex; flex-direction:column; gap:9px;">
-        <button class="btn btn-danger btn-block" onclick="resetAllData()">🗑️ پاک‌سازی کامل و شروع از صفر</button>
+        <button class="btn btn-danger btn-block" onclick="openResetModal()">🗑️ پاک‌سازی کامل و شروع از صفر</button>
+      </div>
+      <div style="font-size:0.72rem; color:var(--text-muted); text-align:center; margin-top:12px;">
+        حافظ‌یار قرآن • نسخه ۲.۲ آفلاین (PWA) • کلید حافظه سازگار با نسخه ۲
       </div>
     </div>
   </section>
@@ -735,7 +922,7 @@
 </main>
 
 <!-- BOTTOM NAVIGATION -->
-<nav class="bottom-nav">
+<nav class="bottom-nav" aria-label="ناوبری اصلی">
   <button class="nav-btn active" data-tab="today" onclick="switchTab('today', this)">
     <span class="ico">📖</span>
     <span>مرور امروز</span>
@@ -749,17 +936,30 @@
     <span>آمار و نقشه</span>
   </button>
   <button class="nav-btn" data-tab="settings" onclick="switchTab('settings', this)">
+    <span class="nav-dot" id="settingsBackupDot"></span>
     <span class="ico">⚙️</span>
     <span>تنظیمات</span>
   </button>
 </nav>
+
+<!-- QUICK JUMP MODAL -->
+<div class="modal-backdrop" id="quickJumpModal" onclick="if(event.target===this) closeModal('quickJumpModal')">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3>جستجوی سریع صفحه، سوره یا یادداشت</h3>
+      <button class="close-x" onclick="closeModal('quickJumpModal')" aria-label="بستن">×</button>
+    </div>
+    <input type="search" id="quickJumpInput" class="input" placeholder="مثلاً: ۵۸۷ یا واقعه یا کلمه‌ای از یادداشت..." oninput="renderQuickJumpResults()">
+    <div class="quick-results" id="quickJumpResults"></div>
+  </div>
+</div>
 
 <!-- SHARED PAGE PICKER MODAL -->
 <div class="modal-backdrop" id="sharedPageModal" onclick="if(event.target===this) closeModal('sharedPageModal')">
   <div class="sheet">
     <div class="sheet-head">
       <h3 id="spmTitle">تفکیک سوره‌های صفحه مشترک</h3>
-      <button class="close-x" onclick="closeModal('sharedPageModal')">×</button>
+      <button class="close-x" onclick="closeModal('sharedPageModal')" aria-label="بستن">×</button>
     </div>
     <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">
       این صفحه بین چند سوره مشترک است. برای تنظیم مستقل هر سوره روی آن بزنید:
@@ -773,7 +973,7 @@
   <div class="sheet">
     <div class="sheet-head">
       <h3 id="umTitle">صفحه ۱</h3>
-      <button class="close-x" onclick="closeModal('unitModal')">×</button>
+      <button class="close-x" onclick="closeModal('unitModal')" aria-label="بستن">×</button>
     </div>
     <div id="umSub" style="font-size:0.81rem; color:var(--text-muted); margin-bottom:12px;"></div>
 
@@ -786,7 +986,7 @@
     </div>
 
     <div id="umLadderRow" style="display:none; margin-bottom:10px;">
-      <label class="form-label">پله فعلی نردبان بازحفظ (۱ تا ۵):</label>
+      <label class="form-label" for="umLadderStep">پله فعلی نردبان بازحفظ (۱ تا ۵):</label>
       <select id="umLadderStep">
         <option value="0">پله ۱ — روز ۰ (شروع بازحفظ)</option>
         <option value="1">پله ۲ — روز ۱</option>
@@ -799,11 +999,11 @@
     <div id="umIntervalRow" style="display:none; margin-bottom:10px;">
       <div class="form-row">
         <div style="flex:1">
-          <label class="form-label">دوره مرور (روز)</label>
-          <input type="number" id="umInterval" class="input" min="1" max="90">
+          <label class="form-label" for="umInterval">دوره مرور (روز)</label>
+          <input type="number" inputmode="numeric" id="umInterval" class="input" min="1" max="90">
         </div>
         <div style="flex:1">
-          <label class="form-label">وضعیت نوبت فعلی</label>
+          <label class="form-label" for="umReadySelect">وضعیت نوبت فعلی</label>
           <select id="umReadySelect">
             <option value="keep">تغییر نکند</option>
             <option value="now">الان آماده مرور باشد</option>
@@ -827,7 +1027,7 @@
   <div class="sheet">
     <div class="sheet-head">
       <h3 id="jmTitle">مدیریت جزء</h3>
-      <button class="close-x" onclick="closeModal('juzModal')">×</button>
+      <button class="close-x" onclick="closeModal('juzModal')" aria-label="بستن">×</button>
     </div>
     <div id="jmInfo" style="font-size:0.81rem; color:var(--text-muted); margin-bottom:10px;"></div>
     <div style="font-size:0.81rem; font-weight:700; margin-bottom:6px;">تخصیص یکجای کل این جزء:</div>
@@ -846,7 +1046,7 @@
   <div class="sheet">
     <div class="sheet-head">
       <h3>بازیابی از متن پشتیبان</h3>
-      <button class="close-x" onclick="closeModal('pasteModal')">×</button>
+      <button class="close-x" onclick="closeModal('pasteModal')" aria-label="بستن">×</button>
     </div>
     <label class="form-label" for="pasteBackupInput">متن پشتیبان JSON کپی‌شده را اینجا جای‌گذاری (Paste) کنید:</label>
     <textarea id="pasteBackupInput" rows="5" style="direction:ltr; font-size:0.75rem;" placeholder='{"version":2,...}'></textarea>
@@ -854,22 +1054,41 @@
   </div>
 </div>
 
+<!-- SAFE RESET MODAL -->
+<div class="modal-backdrop" id="resetModal" onclick="if(event.target===this) closeModal('resetModal')">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3 style="color:var(--rose);">تأیید پاک‌سازی کامل</h3>
+      <button class="close-x" onclick="closeModal('resetModal')" aria-label="بستن">×</button>
+    </div>
+    <p style="font-size:0.84rem; color:var(--text-muted); margin-top:0;">
+      با این کار تمام سطوح، تاریخچه مرورها و یادداشت‌ها پاک می‌شود. پیشنهاد می‌شود پیش از حذف، یک کپی پشتیبان بردارید.
+    </p>
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <button class="btn btn-outline btn-block" onclick="copyTextBackup()">📋 اول کپی متنی پشتیبان بگیرم</button>
+      <button class="btn btn-danger-solid btn-block" onclick="confirmResetAllData()">🗑️ مطمئنم، همه داده‌ها پاک شود</button>
+      <button class="btn btn-outline btn-block" onclick="closeModal('resetModal')">انصراف</button>
+    </div>
+  </div>
+</div>
+
 <!-- TOAST -->
-<div class="toast" id="toast">
+<div class="toast" id="toast" role="status" aria-live="polite">
   <span id="toastMsg"></span>
   <button class="toast-undo" id="toastUndoBtn" style="display:none" onclick="performUndo()">بازگشت</button>
 </div>
 
 <script>
 const SURAHS = [{"id":1,"name":"الفاتحة","start":1,"end":1},{"id":2,"name":"البقرة","start":2,"end":49},{"id":3,"name":"آل عمران","start":50,"end":76},{"id":4,"name":"النساء","start":77,"end":106},{"id":5,"name":"المائدة","start":106,"end":127},{"id":6,"name":"الأنعام","start":128,"end":150},{"id":7,"name":"الأعراف","start":151,"end":176},{"id":8,"name":"الأنفال","start":177,"end":186},{"id":9,"name":"التوبة","start":187,"end":207},{"id":10,"name":"يونس","start":208,"end":221},{"id":11,"name":"هود","start":221,"end":235},{"id":12,"name":"يوسف","start":235,"end":248},{"id":13,"name":"الرعد","start":249,"end":255},{"id":14,"name":"إبراهيم","start":255,"end":261},{"id":15,"name":"الحجر","start":262,"end":267},{"id":16,"name":"النحل","start":267,"end":281},{"id":17,"name":"الإسراء","start":282,"end":293},{"id":18,"name":"الكهف","start":293,"end":304},{"id":19,"name":"مريم","start":305,"end":312},{"id":20,"name":"طه","start":312,"end":321},{"id":21,"name":"الأنبياء","start":322,"end":331},{"id":22,"name":"الحج","start":332,"end":341},{"id":23,"name":"المؤمنون","start":342,"end":349},{"id":24,"name":"النور","start":350,"end":359},{"id":25,"name":"الفرقان","start":359,"end":366},{"id":26,"name":"الشعراء","start":367,"end":376},{"id":27,"name":"النمل","start":377,"end":385},{"id":28,"name":"القصص","start":385,"end":396},{"id":29,"name":"العنكبوت","start":396,"end":404},{"id":30,"name":"الروم","start":404,"end":410},{"id":31,"name":"لقمان","start":411,"end":414},{"id":32,"name":"السجدة","start":415,"end":417},{"id":33,"name":"الأحزاب","start":418,"end":427},{"id":34,"name":"سبأ","start":428,"end":434},{"id":35,"name":"فاطر","start":434,"end":440},{"id":36,"name":"يس","start":440,"end":445},{"id":37,"name":"الصافات","start":446,"end":452},{"id":38,"name":"ص","start":453,"end":458},{"id":39,"name":"الزمر","start":458,"end":467},{"id":40,"name":"غافر","start":467,"end":476},{"id":41,"name":"فصلت","start":477,"end":482},{"id":42,"name":"الشورى","start":483,"end":489},{"id":43,"name":"الزخرف","start":489,"end":495},{"id":44,"name":"الدخان","start":496,"end":498},{"id":45,"name":"الجاثية","start":499,"end":502},{"id":46,"name":"الأحقاف","start":502,"end":506},{"id":47,"name":"محمد","start":507,"end":510},{"id":48,"name":"الفتح","start":511,"end":515},{"id":49,"name":"الحجرات","start":515,"end":517},{"id":50,"name":"ق","start":518,"end":520},{"id":51,"name":"الذاريات","start":520,"end":523},{"id":52,"name":"الطور","start":523,"end":525},{"id":53,"name":"النجم","start":526,"end":528},{"id":54,"name":"القمر","start":528,"end":531},{"id":55,"name":"الرحمن","start":531,"end":534},{"id":56,"name":"الواقعة","start":534,"end":537},{"id":57,"name":"الحديد","start":537,"end":541},{"id":58,"name":"المجادلة","start":542,"end":545},{"id":59,"name":"الحشر","start":545,"end":548},{"id":60,"name":"الممتحنة","start":549,"end":551},{"id":61,"name":"الصف","start":551,"end":552},{"id":62,"name":"الجمعة","start":553,"end":554},{"id":63,"name":"المنافقون","start":554,"end":555},{"id":64,"name":"التغابن","start":556,"end":557},{"id":65,"name":"الطلاق","start":558,"end":559},{"id":66,"name":"التحريم","start":560,"end":561},{"id":67,"name":"الملك","start":562,"end":564},{"id":68,"name":"القلم","start":564,"end":566},{"id":69,"name":"الحاقة","start":566,"end":568},{"id":70,"name":"المعارج","start":568,"end":570},{"id":71,"name":"نوح","start":570,"end":571},{"id":72,"name":"الجن","start":572,"end":573},{"id":73,"name":"المزمل","start":574,"end":575},{"id":74,"name":"المدثر","start":575,"end":577},{"id":75,"name":"القيامة","start":577,"end":578},{"id":76,"name":"الإنسان","start":578,"end":580},{"id":77,"name":"المرسلات","start":580,"end":581},{"id":78,"name":"النبأ","start":582,"end":583},{"id":79,"name":"النازعات","start":583,"end":584},{"id":80,"name":"عبس","start":585,"end":585},{"id":81,"name":"التكوير","start":586,"end":586},{"id":82,"name":"الانفطار","start":587,"end":587},{"id":83,"name":"المطففين","start":587,"end":589},{"id":84,"name":"الانشقاق","start":589,"end":589},{"id":85,"name":"البروج","start":590,"end":590},{"id":86,"name":"الطارق","start":591,"end":591},{"id":87,"name":"الأعلى","start":591,"end":592},{"id":88,"name":"الغاشية","start":592,"end":592},{"id":89,"name":"الفجر","start":593,"end":594},{"id":90,"name":"البلد","start":594,"end":594},{"id":91,"name":"الشمس","start":595,"end":595},{"id":92,"name":"الليل","start":595,"end":596},{"id":93,"name":"الضحى","start":596,"end":596},{"id":94,"name":"الشرح","start":596,"end":596},{"id":95,"name":"التين","start":597,"end":597},{"id":96,"name":"العلق","start":597,"end":597},{"id":97,"name":"القدر","start":598,"end":598},{"id":98,"name":"البينة","start":598,"end":599},{"id":99,"name":"الزلزلة","start":599,"end":599},{"id":100,"name":"العاديات","start":599,"end":600},{"id":101,"name":"القارعة","start":600,"end":600},{"id":102,"name":"التكاثر","start":600,"end":600},{"id":103,"name":"العصر","start":601,"end":601},{"id":104,"name":"الهمزة","start":601,"end":601},{"id":105,"name":"الفيل","start":601,"end":601},{"id":106,"name":"قريش","start":602,"end":602},{"id":107,"name":"الماعون","start":602,"end":602},{"id":108,"name":"الكوثر","start":602,"end":602},{"id":109,"name":"الكافرون","start":603,"end":603},{"id":110,"name":"النصر","start":603,"end":603},{"id":111,"name":"المسد","start":603,"end":603},{"id":112,"name":"الإخلاص","start":604,"end":604},{"id":113,"name":"الفلق","start":604,"end":604},{"id":114,"name":"الناس","start":604,"end":604}];
-// Storage key intentionally preserved for seamless upgrade from v2.0 -> v2.1
+// Storage key preserved for seamless zero-loss upgrade across v2.x
 const STORAGE_KEY_V2 = "hafezyar_v2_state";
 const STORAGE_KEY_V1 = "hafezyar_v1_state";
 const LADDER_GAPS = [0, 1, 2, 3, 4];
 const LADDER_LABELS = ["روز ۰", "روز ۱", "روز ۳", "روز ۶", "روز ۱۰"];
 const SECTION_PAGE_SIZE = 25;
+const MAX_UNDO_STACK = 5;
 
-// Build Page-Surah Unit Architecture
+// Build Page-Surah Unit Architecture (662 independent units across 604 pages)
 const UNITS = [];
 const UNIT_META = {};
 const PAGE_UNITS = {};
@@ -921,8 +1140,13 @@ function getJuzUnits(j) {
 
 const FA_DIGITS = ["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
 function toFa(val) { return String(val).replace(/\d/g, d => FA_DIGITS[d]); }
+function toEnDigits(str) {
+  return String(str || "")
+    .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 1776))
+    .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 1632));
+}
 function normalizeArFa(str) {
-  return (str || "")
+  return toEnDigits(str)
     .replace(/[يئ]/g, "ی")
     .replace(/ك/g, "ک")
     .replace(/[أإآ]/g, "ا")
@@ -931,13 +1155,17 @@ function normalizeArFa(str) {
     .trim()
     .toLowerCase();
 }
+function escapeHtml(str) {
+  return String(str || "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+}
 
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 function getTodayStr() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 function daysBetween(dateStrA, dateStrB) {
-  if (!dateStrA || !dateStrB) return 999;
+  if (!dateStrA || !dateStrB || !DATE_RE.test(dateStrA) || !DATE_RE.test(dateStrB)) return 999;
   const [ya, ma, da] = dateStrA.split("-").map(Number);
   const [yb, mb, db] = dateStrB.split("-").map(Number);
   return Math.round((Date.UTC(yb, mb - 1, db) - Date.UTC(ya, ma - 1, da)) / 86400000);
@@ -964,7 +1192,7 @@ const J_MONTHS = ["","فروردین","اردیبهشت","خرداد","تیر","
 const FA_WEEKDAYS = ["یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنج‌شنبه","جمعه","شنبه"];
 
 function formatJalali(dateStr, withMonthName = true) {
-  if (!dateStr) return "—";
+  if (!dateStr || !DATE_RE.test(dateStr)) return "—";
   const [y, m, d] = dateStr.split("-").map(Number);
   const [jy, jm, jd] = gregorianToJalali(y, m, d);
   if (withMonthName) return `${toFa(jd)} ${J_MONTHS[jm]} ${toFa(jy)}`;
@@ -975,12 +1203,29 @@ function defaultUnitData() {
   return { level: 0, step: 0, interval: 10, lastReview: null, count: 0, note: "" };
 }
 
+function sanitizeUnit(raw) {
+  const d = defaultUnitData();
+  if (!raw || typeof raw !== "object") return d;
+  const lvl = Number(raw.level);
+  d.level = [0, 1, 2, 3].includes(lvl) ? lvl : 0;
+  const step = Number(raw.step);
+  d.step = (!isNaN(step) && step >= 0 && step <= 4) ? Math.floor(step) : 0;
+  const iv = Number(raw.interval);
+  d.interval = (!isNaN(iv) && iv >= 0 && iv <= 120) ? Math.floor(iv) : (d.level === 1 ? LADDER_GAPS[d.step] : 10);
+  d.lastReview = (typeof raw.lastReview === "string" && DATE_RE.test(raw.lastReview)) ? raw.lastReview : null;
+  const cnt = Number(raw.count);
+  d.count = (!isNaN(cnt) && cnt >= 0) ? Math.floor(cnt) : 0;
+  d.note = typeof raw.note === "string" ? raw.note.slice(0, 600) : "";
+  return d;
+}
+
 function createDefaultState() {
   const units = {};
   for (const uid of UNITS) units[uid] = defaultUnitData();
   return {
     version: 2,
-    settings: { dailyCap: 0, activeCycle: 10, masterCycle: 30, dark: false },
+    settings: { dailyCap: 0, activeCycle: 10, masterCycle: 30, dark: false, haptic: true },
+    meta: { lastBackup: null, backupDismissedDate: null },
     units,
     history: {}
   };
@@ -989,34 +1234,49 @@ function createDefaultState() {
 function hydrateState(parsed) {
   const def = createDefaultState();
   if (!parsed || typeof parsed !== "object") return def;
+  const s = parsed.settings || {};
   const merged = {
     version: 2,
-    settings: Object.assign(def.settings, parsed.settings || {}),
+    settings: {
+      dailyCap: Math.max(0, Math.min(100, parseInt(s.dailyCap, 10) || 0)),
+      activeCycle: Math.max(5, Math.min(30, parseInt(s.activeCycle, 10) || 10)),
+      masterCycle: Math.max(15, Math.min(90, parseInt(s.masterCycle, 10) || 30)),
+      dark: !!s.dark,
+      haptic: s.haptic === undefined ? true : !!s.haptic
+    },
+    meta: {
+      lastBackup: (parsed.meta && typeof parsed.meta.lastBackup === "string" && DATE_RE.test(parsed.meta.lastBackup)) ? parsed.meta.lastBackup : null,
+      backupDismissedDate: (parsed.meta && typeof parsed.meta.backupDismissedDate === "string" && DATE_RE.test(parsed.meta.backupDismissedDate)) ? parsed.meta.backupDismissedDate : null
+    },
     units: def.units,
     history: {}
   };
-  if (parsed.units) {
+
+  if (parsed.units && typeof parsed.units === "object") {
     for (const uid of UNITS) {
-      if (parsed.units[uid]) merged.units[uid] = Object.assign(defaultUnitData(), parsed.units[uid]);
+      if (parsed.units[uid]) merged.units[uid] = sanitizeUnit(parsed.units[uid]);
     }
-    merged.history = parsed.history || {};
-  } else if (parsed.pages) {
-    for (let p = 1; p <= 604; p++) {
-      if (parsed.pages[p]) {
-        for (const uid of PAGE_UNITS[p]) {
-          merged.units[uid] = Object.assign(defaultUnitData(), parsed.pages[p]);
-        }
+    if (parsed.history && typeof parsed.history === "object") {
+      for (const dt of Object.keys(parsed.history)) {
+        if (!DATE_RE.test(dt) || !Array.isArray(parsed.history[dt])) continue;
+        const cleanList = Array.from(new Set(parsed.history[dt].filter(id => !!UNIT_META[id])));
+        if (cleanList.length > 0) merged.history[dt] = cleanList;
       }
     }
-    if (parsed.history) {
+  } else if (parsed.pages && typeof parsed.pages === "object") {
+    for (let p = 1; p <= 604; p++) {
+      if (parsed.pages[p]) {
+        for (const uid of PAGE_UNITS[p]) merged.units[uid] = sanitizeUnit(parsed.pages[p]);
+      }
+    }
+    if (parsed.history && typeof parsed.history === "object") {
       for (const dt of Object.keys(parsed.history)) {
-        const list = [];
+        if (!DATE_RE.test(dt) || !Array.isArray(parsed.history[dt])) continue;
+        const set = new Set();
         for (const p of parsed.history[dt]) {
-          if (PAGE_UNITS[p]) {
-            for (const uid of PAGE_UNITS[p]) list.push(uid);
-          }
+          if (PAGE_UNITS[p]) for (const uid of PAGE_UNITS[p]) set.add(uid);
         }
-        merged.history[dt] = list;
+        if (set.size > 0) merged.history[dt] = Array.from(set);
       }
     }
   }
@@ -1040,84 +1300,198 @@ function loadState() {
 }
 
 let state = loadState();
+let currentTab = "today";
+let currentSetupMode = "surah";
+let lastRenderedDate = getTodayStr();
 let sortMode = "mushaf";
 let queueFilter = "all";
 let sectionLimits = { 1: SECTION_PAGE_SIZE, 2: SECTION_PAGE_SIZE, 3: SECTION_PAGE_SIZE };
-let undoSnapshot = null;
+let undoStack = [];
 let toastTimer = null;
 let editingUid = null;
 let modalSelectedLevel = 0;
 let activeJuzModal = 1;
+let recordingLock = new Set();
+let hasModalHistoryEntry = false;
+
+function triggerHaptic(ms = 12) {
+  if (state.settings.haptic && navigator.vibrate) {
+    try { navigator.vibrate(ms); } catch (e) {}
+  }
+}
+
+function buildCompactStateObj() {
+  const activeUnits = {};
+  for (const uid of UNITS) {
+    const u = state.units[uid];
+    if (u.level !== 0 || u.count > 0 || u.note) activeUnits[uid] = u;
+  }
+  return {
+    version: 2,
+    settings: state.settings,
+    meta: state.meta,
+    units: activeUnits,
+    history: state.history
+  };
+}
 
 function saveState() {
   try {
-    localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(state));
+    localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(buildCompactStateObj()));
   } catch (e) {
     showToast("خطا در ذخیره محلی مرورگر. لطفاً پشتیبان بگیرید.", false);
   }
 }
 
 function applyTheme() {
-  document.documentElement.setAttribute("data-theme", state.settings.dark ? "dark" : "light");
-  document.getElementById("themeToggleBtn").textContent = state.settings.dark ? "☀️ روز" : "🌙 شب";
+  const dark = !!state.settings.dark;
+  document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+  document.getElementById("themeToggleBtn").textContent = dark ? "☀️ روز" : "🌙 شب";
+  const metaTc = document.getElementById("metaThemeColor");
+  if (metaTc) metaTc.setAttribute("content", dark ? "#132A1E" : "#14532D");
 }
 document.getElementById("themeToggleBtn").onclick = () => {
   state.settings.dark = !state.settings.dark;
   saveState();
   applyTheme();
+  triggerHaptic(8);
 };
 
 function showToast(msg, allowUndo = false) {
   const el = document.getElementById("toast");
   document.getElementById("toastMsg").textContent = msg;
-  document.getElementById("toastUndoBtn").style.display = allowUndo ? "inline-block" : "none";
+  document.getElementById("toastUndoBtn").style.display = allowUndo && undoStack.length > 0 ? "inline-block" : "none";
   el.classList.add("show");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { el.classList.remove("show"); }, allowUndo ? 6000 : 3200);
 }
-function saveUndoPoint() { undoSnapshot = JSON.stringify(state); }
-function performUndo() {
-  if (!undoSnapshot) return;
-  state = JSON.parse(undoSnapshot);
-  undoSnapshot = null;
-  saveState();
-  renderAll();
-  showToast("آخرین تغییر برگردانده شد.", false);
+
+function saveUndoPoint() {
+  undoStack.push(JSON.stringify(buildCompactStateObj()));
+  if (undoStack.length > MAX_UNDO_STACK) undoStack.shift();
 }
 
+function performUndo() {
+  if (undoStack.length === 0) return;
+  const snap = undoStack.pop();
+  try {
+    state = hydrateState(JSON.parse(snap));
+    saveState();
+    applyTheme();
+    renderActiveTab();
+    triggerHaptic(10);
+    showToast("آخرین تغییر برگردانده شد.", undoStack.length > 0);
+  } catch (e) {
+    showToast("بازگشت انجام نشد.", false);
+  }
+}
+
+// Modal management with Android Back-button (popstate) and ESC support
+function getOpenModals() {
+  return Array.from(document.querySelectorAll(".modal-backdrop.open"));
+}
+
+function openModal(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (!hasModalHistoryEntry && getOpenModals().length === 0) {
+    try {
+      history.pushState({ hafezyarModal: true }, "");
+      hasModalHistoryEntry = true;
+    } catch (e) {}
+  }
+  el.classList.add("open");
+}
+
+function closeModal(id, fromPopstate = false) {
+  const el = document.getElementById(id);
+  if (el) el.classList.remove("open");
+  if (!fromPopstate && getOpenModals().length === 0 && hasModalHistoryEntry) {
+    hasModalHistoryEntry = false;
+    try { history.back(); } catch (e) {}
+  }
+}
+
+function switchModal(fromId, toId) {
+  const fromEl = document.getElementById(fromId);
+  if (fromEl) fromEl.classList.remove("open");
+  openModal(toId);
+}
+
+window.addEventListener("popstate", () => {
+  const open = getOpenModals();
+  if (open.length > 0) {
+    const top = open[open.length - 1];
+    top.classList.remove("open");
+    if (getOpenModals().length > 0) {
+      try {
+        history.pushState({ hafezyarModal: true }, "");
+        hasModalHistoryEntry = true;
+      } catch (e) {}
+    } else {
+      hasModalHistoryEntry = false;
+    }
+  } else {
+    hasModalHistoryEntry = false;
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    const open = getOpenModals();
+    if (open.length > 0) closeModal(open[open.length - 1].id);
+  }
+});
+
 function switchTab(tabName, btnEl) {
+  currentTab = tabName;
   document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
   document.getElementById("tab-" + tabName).classList.add("active");
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
   if (btnEl) btnEl.classList.add("active");
   else document.querySelector(`.nav-btn[data-tab="${tabName}"]`).classList.add("active");
 
-  if (tabName === "today") renderToday();
-  if (tabName === "setup") { renderSurahList(); renderJuzGrids(); renderPageGrid(); }
-  if (tabName === "stats") renderStats();
-  if (tabName === "settings") renderSettingsUI();
+  renderActiveTab();
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 function switchSetupMode(mode, btnEl) {
+  currentSetupMode = mode;
   ["surah","juz","pages"].forEach(m => {
     document.getElementById("setup-" + m).style.display = m === mode ? "block" : "none";
   });
   document.querySelectorAll(".subtab").forEach(b => b.classList.remove("active"));
   if (btnEl) btnEl.classList.add("active");
-  if (mode === "surah") renderSurahList();
-  if (mode === "juz") renderJuzGrids();
-  if (mode === "pages") renderPageGrid();
+  renderSetupActiveSubtab();
+}
+
+function renderSetupActiveSubtab() {
+  if (currentSetupMode === "surah") renderSurahList();
+  else if (currentSetupMode === "juz") renderJuzGrid("setupJuzGrid");
+  else if (currentSetupMode === "pages") renderPageGrid();
+}
+
+function renderActiveTab() {
+  updateBackupDot();
+  if (currentTab === "today") renderToday();
+  else if (currentTab === "setup") renderSetupActiveSubtab();
+  else if (currentTab === "stats") renderStats();
+  else if (currentTab === "settings") renderSettingsUI();
 }
 
 function getTodayReviewedSet() {
   return new Set(state.history[getTodayStr()] || []);
 }
 
+// Fixed v2.2: Level 1 now honors explicit u.interval (e.g. 1 day after 'weak' rating)
 function getUnitTargetGap(u) {
   const activeCycle = Math.max(5, Number(state.settings.activeCycle) || 10);
   const masterCycle = Math.max(15, Number(state.settings.masterCycle) || 30);
-  if (u.level === 1) return LADDER_GAPS[u.step] || 0;
+  if (u.level === 1) {
+    const iv = Number(u.interval);
+    if (!isNaN(iv) && iv > 0) return iv;
+    return LADDER_GAPS[u.step] || 0;
+  }
   if (u.level === 2) return Math.max(1, Number(u.interval) || activeCycle);
   if (u.level === 3) return Math.max(1, Number(u.interval) || masterCycle);
   return 9999;
@@ -1137,9 +1511,7 @@ function getDaysUntilNextDue(uid, today, reviewedToday) {
   const u = state.units[uid];
   if (u.level === 0) return null;
   const gap = getUnitTargetGap(u);
-  if (reviewedToday.has(uid)) {
-    return Math.max(1, gap);
-  }
+  if (reviewedToday.has(uid)) return Math.max(1, gap);
   if (!u.lastReview) return 0;
   const ds = daysBetween(u.lastReview, today);
   return Math.max(0, gap - ds);
@@ -1153,14 +1525,10 @@ function getUnitUrgency(uid, today) {
   const ds = u.lastReview ? Math.max(0, daysBetween(u.lastReview, today)) : null;
 
   if (u.level === 1) {
-    // Step 0 (brand new / Day 0) is always top priority within بازحفظ
-    if (u.step === 0 || gap === 0) return 100 + (ds === null ? 10 : ds);
+    if (u.step === 0 && (ds === null || gap === 0)) return 100 + (ds === null ? 10 : ds);
     if (ds === null) return 50 - u.step;
-    return ds / gap;
+    return ds / Math.max(1, gap);
   }
-
-  // Level 2 & Level 3: overdue ratio (ds / interval).
-  // Never-reviewed items sit at 1.35 so genuinely overdue fragile items (>1.35x) get rescued first.
   if (ds === null) return 1.35;
   return ds / Math.max(1, gap);
 }
@@ -1170,7 +1538,6 @@ function sortDueItems(list, level) {
     list.sort((a, b) => UNIT_META[a.uid].order - UNIT_META[b.uid].order);
     return;
   }
-  // Urgency mode: highest overdue ratio -> fresher/more fragile (lower step or shorter interval) -> fewer total reviews -> mushaf order
   list.sort((a, b) => {
     const urgDiff = b.urg - a.urg;
     if (Math.abs(urgDiff) > 0.001) return urgDiff;
@@ -1210,6 +1577,29 @@ function computeStats() {
   return { c0, c1, c2, c3, due1, due2, due3, totalDue, totalInCycle: c1 + c2 + c3, steadyDailyAvg };
 }
 
+function isBackupOverdue(totalInCycle) {
+  if (totalInCycle === 0) return false;
+  const today = getTodayStr();
+  if (state.meta.backupDismissedDate === today) return false;
+  if (!state.meta.lastBackup) {
+    const historyDays = Object.keys(state.history).length;
+    return historyDays >= 3;
+  }
+  return daysBetween(state.meta.lastBackup, today) >= 7;
+}
+
+function updateBackupDot() {
+  const st = computeStats();
+  const dot = document.getElementById("settingsBackupDot");
+  if (dot) dot.classList.toggle("show", isBackupOverdue(st.totalInCycle));
+}
+
+function dismissBackupBanner() {
+  state.meta.backupDismissedDate = getTodayStr();
+  saveState();
+  renderToday();
+}
+
 function setSortMode(mode) {
   sortMode = mode;
   document.querySelectorAll("[data-sort]").forEach(b => b.classList.toggle("active", b.dataset.sort === mode));
@@ -1226,75 +1616,85 @@ function showMoreInSection(lvl) {
   renderToday();
 }
 
-function recordReview(uid, rating) {
-  saveUndoPoint();
-  const today = getTodayStr();
-  const u = state.units[uid];
-  const meta = UNIT_META[uid];
-  const label = `ص ${toFa(meta.page)} (${meta.surahName})`;
-  const activeCycle = Math.max(5, Number(state.settings.activeCycle) || 10);
-  const masterCycle = Math.max(15, Number(state.settings.masterCycle) || 30);
-  const masterMax = Math.max(masterCycle + 15, 45);
-  let msg = "";
+function recordReview(uid, rating, cardBtn) {
+  if (recordingLock.has(uid)) return;
+  recordingLock.add(uid);
+  triggerHaptic(rating === "good" ? 12 : 18);
 
-  if (u.level === 1) {
-    if (rating === "good") {
-      if (u.step >= 4) {
-        u.level = 2; u.step = 0; u.interval = activeCycle;
-        msg = `🎉 ${label} به «مرور فعال» ارتقا یافت (دوره ${toFa(activeCycle)} روزه)`;
+  const cardEl = cardBtn ? cardBtn.closest(".page-card") : null;
+  if (cardEl) cardEl.classList.add("is-leaving");
+
+  setTimeout(() => {
+    recordingLock.delete(uid);
+    saveUndoPoint();
+    const today = getTodayStr();
+    const u = state.units[uid];
+    const meta = UNIT_META[uid];
+    const label = `ص ${toFa(meta.page)} (${meta.surahName})`;
+    const activeCycle = Math.max(5, Number(state.settings.activeCycle) || 10);
+    const masterCycle = Math.max(15, Number(state.settings.masterCycle) || 30);
+    const masterMax = Math.max(masterCycle + 15, 45);
+    let msg = "";
+
+    if (u.level === 1) {
+      if (rating === "good") {
+        if (u.step >= 4) {
+          u.level = 2; u.step = 0; u.interval = activeCycle;
+          msg = `🎉 ${label} به «مرور فعال» ارتقا یافت (دوره ${toFa(activeCycle)} روزه)`;
+        } else {
+          u.step += 1; u.interval = LADDER_GAPS[u.step];
+          msg = `${label} ثبت شد • پله بعدی: ${LADDER_LABELS[u.step]} (${toFa(u.interval)} روز بعد)`;
+        }
+      } else if (rating === "mid") {
+        const gap = Math.max(1, LADDER_GAPS[u.step] || 1);
+        u.interval = gap;
+        msg = `${label} ثبت شد • تکرار همان پله در ${toFa(gap)} روز بعد`;
       } else {
-        u.step += 1; u.interval = LADDER_GAPS[u.step];
-        msg = `${label} ثبت شد • پله بعدی: ${LADDER_LABELS[u.step]} (${toFa(u.interval)} روز بعد)`;
+        u.step = Math.max(0, u.step - 1);
+        u.interval = 1;
+        msg = `${label} برای مرور مجدد فردا تنظیم شد`;
       }
-    } else if (rating === "mid") {
-      const gap = Math.max(1, LADDER_GAPS[u.step] || 1);
-      u.interval = gap;
-      msg = `${label} ثبت شد • تکرار همان پله در ${toFa(gap)} روز بعد`;
-    } else {
-      u.step = Math.max(0, u.step - 1);
-      u.interval = 1;
-      msg = `${label} برای مرور مجدد فردا تنظیم شد`;
-    }
-  } else if (u.level === 2) {
-    if (rating === "good") {
-      if (u.interval < activeCycle) u.interval = activeCycle;
-      else if (u.interval < Math.round(activeCycle * 1.4)) u.interval = Math.round(activeCycle * 1.4);
-      else if (u.interval < Math.round(activeCycle * 2.1)) u.interval = Math.round(activeCycle * 2.1);
-      else if (u.interval < masterCycle) u.interval = masterCycle;
-      else {
-        u.level = 3; u.interval = masterMax;
-        msg = `🌟 ${label} به سطح «ملکه» رسید (دوره ${toFa(masterMax)} روزه)`;
+    } else if (u.level === 2) {
+      if (rating === "good") {
+        if (u.interval < activeCycle) u.interval = activeCycle;
+        else if (u.interval < Math.round(activeCycle * 1.4)) u.interval = Math.round(activeCycle * 1.4);
+        else if (u.interval < Math.round(activeCycle * 2.1)) u.interval = Math.round(activeCycle * 2.1);
+        else if (u.interval < masterCycle) u.interval = masterCycle;
+        else {
+          u.level = 3; u.interval = masterMax;
+          msg = `🌟 ${label} به سطح «ملکه» رسید (دوره ${toFa(masterMax)} روزه)`;
+        }
+        if (!msg) msg = `${label} عالی بود • نوبت بعدی: ${toFa(u.interval)} روز بعد`;
+      } else if (rating === "mid") {
+        u.interval = activeCycle;
+        msg = `${label} ثبت شد • ماندن در چرخه ${toFa(activeCycle)} روزه`;
+      } else {
+        u.interval = 3;
+        msg = `${label} با دوره کوتاه ۳ روزه ثبت شد`;
       }
-      if (!msg) msg = `${label} عالی بود • نوبت بعدی: ${toFa(u.interval)} روز بعد`;
-    } else if (rating === "mid") {
-      u.interval = activeCycle;
-      msg = `${label} ثبت شد • ماندن در چرخه ${toFa(activeCycle)} روزه`;
-    } else {
-      u.interval = 3;
-      msg = `${label} با دوره کوتاه ۳ روزه ثبت شد`;
+    } else if (u.level === 3) {
+      if (rating === "good") {
+        u.interval = masterMax;
+        msg = `${label} همچنان ملکه است • نوبت بعدی: ${toFa(masterMax)} روز بعد`;
+      } else if (rating === "mid") {
+        u.interval = Math.max(14, Math.round(masterCycle * 0.7));
+        msg = `${label} ثبت شد • نوبت بعدی: ${toFa(u.interval)} روز بعد`;
+      } else {
+        u.level = 2; u.interval = 5;
+        msg = `${label} برای تقویت به «مرور فعال» (۵ روز بعد) منتقل شد`;
+      }
     }
-  } else if (u.level === 3) {
-    if (rating === "good") {
-      u.interval = masterMax;
-      msg = `${label} همچنان ملکه است • نوبت بعدی: ${toFa(masterMax)} روز بعد`;
-    } else if (rating === "mid") {
-      u.interval = Math.max(14, Math.round(masterCycle * 0.7));
-      msg = `${label} ثبت شد • نوبت بعدی: ${toFa(u.interval)} روز بعد`;
-    } else {
-      u.level = 2; u.interval = 5;
-      msg = `${label} برای تقویت به «مرور فعال» (۵ روز بعد) منتقل شد`;
-    }
-  }
 
-  u.lastReview = today;
-  u.count = (u.count || 0) + 1;
+    u.lastReview = today;
+    u.count = (u.count || 0) + 1;
 
-  if (!state.history[today]) state.history[today] = [];
-  if (!state.history[today].includes(uid)) state.history[today].push(uid);
+    if (!state.history[today]) state.history[today] = [];
+    if (!state.history[today].includes(uid)) state.history[today].push(uid);
 
-  saveState();
-  renderToday();
-  showToast(msg, true);
+    saveState();
+    renderToday();
+    showToast(msg, true);
+  }, cardEl ? 150 : 0);
 }
 
 function findNearestNextDueDays(filterLvl, today, reviewedToday) {
@@ -1306,18 +1706,38 @@ function findNearestNextDueDays(filterLvl, today, reviewedToday) {
     if (filterLvl !== "all" && String(u.level) !== filterLvl) continue;
     hasAnyInLevel = true;
     const d = getDaysUntilNextDue(uid, today, reviewedToday);
-    if (d !== null && d > 0 && (minDays === null || d < minDays)) {
-      minDays = d;
-    }
+    if (d !== null && d > 0 && (minDays === null || d < minDays)) minDays = d;
   }
   return { hasAnyInLevel, minDays };
 }
 
 function renderToday() {
   const today = getTodayStr();
+  lastRenderedDate = today;
   const st = computeStats();
   const reviewedToday = getTodayReviewedSet();
   const doneCount = reviewedToday.size;
+
+  // Backup reminder strip (non-intrusive, once weekly)
+  const bWrap = document.getElementById("backupReminderContainer");
+  if (isBackupOverdue(st.totalInCycle)) {
+    const daysText = state.meta.lastBackup
+      ? `${toFa(daysBetween(state.meta.lastBackup, today))} روز از آخرین پشتیبان‌گیری گذشته است.`
+      : "برای حفظ سوابق مرور، یک کپی متنی پشتیبان ذخیره کنید.";
+    bWrap.innerHTML = `
+      <div class="backup-banner">
+        <div class="backup-banner-text">
+          <strong>یادآور پشتیبان هفتگی</strong>
+          <span>${daysText}</span>
+        </div>
+        <div class="backup-banner-btns">
+          <button class="btn btn-primary btn-sm" onclick="copyTextBackup()">کپی پشتیبان</button>
+          <button class="btn btn-outline btn-sm" onclick="dismissBackupBanner()" aria-label="بستن">×</button>
+        </div>
+      </div>`;
+  } else {
+    bWrap.innerHTML = "";
+  }
 
   const dailyTarget = state.settings.dailyCap > 0
     ? state.settings.dailyCap
@@ -1327,11 +1747,8 @@ function renderToday() {
     dailyTarget > 0 ? `${toFa(doneCount)} از ${toFa(dailyTarget)} مورد` : `۰ مورد`;
 
   let pct = 0;
-  if (st.totalInCycle > 0 && st.totalDue === 0) {
-    pct = 100;
-  } else if (dailyTarget > 0) {
-    pct = Math.min(100, Math.round((doneCount / dailyTarget) * 100));
-  }
+  if (st.totalInCycle > 0 && st.totalDue === 0) pct = 100;
+  else if (dailyTarget > 0) pct = Math.min(100, Math.round((doneCount / dailyTarget) * 100));
   document.getElementById("todayProgressBar").style.width = pct + "%";
   document.getElementById("activeCountBadge").textContent = `${toFa(st.totalInCycle)} بخش در چرخه`;
 
@@ -1347,7 +1764,6 @@ function renderToday() {
     document.getElementById("todaySubNote").textContent = `${toFa(st.totalDue)} مورد نوبت‌دار برای امروز باقی مانده است`;
   }
 
-  // Update filter chip counts
   document.getElementById("fltBtnAll").textContent = `همه (${toFa(st.totalDue)})`;
   document.getElementById("fltBtn1").textContent = `بازحفظ (${toFa(st.due1)})`;
   document.getElementById("fltBtn2").textContent = `فعال (${toFa(st.due2)})`;
@@ -1362,7 +1778,7 @@ function renderToday() {
     document.getElementById("doneTodaySummary").textContent = `مرورهای ثبت‌شده امروز (${toFa(doneCount)} مورد)`;
     const sortedDone = Array.from(reviewedToday).filter(id => UNIT_META[id]).sort((a, b) => UNIT_META[a].order - UNIT_META[b].order);
     document.getElementById("doneTodayList").innerHTML = sortedDone
-      .map(uid => `<span class="done-tag" onclick="openUnitModal('${uid}')">ص ${toFa(UNIT_META[uid].page)} (${UNIT_META[uid].surahName})</span>`)
+      .map(uid => `<span class="done-tag" onclick="openUnitModal('${uid}')">ص ${toFa(UNIT_META[uid].page)} (${escapeHtml(UNIT_META[uid].surahName)})</span>`)
       .join("");
   } else {
     doneBox.style.display = "none";
@@ -1384,7 +1800,7 @@ function renderToday() {
 
   controls.style.display = "flex";
 
-  // Collect ONLY strictly due items separated into the 3 fixed tiers
+  // Strictly due items ONLY, fixed 3-tier order: 1. بازحفظ -> 2. مرور فعال -> 3. ملکه
   const dueByLevel = { 1: [], 2: [], 3: [] };
   for (const uid of UNITS) {
     const u = state.units[uid];
@@ -1503,7 +1919,7 @@ function buildUnitCardHTML(uid, daysSince) {
         <div class="pc-main">
           <div class="pc-page-row">
             <span class="pc-page-num">صفحه ${toFa(meta.page)}</span>
-            <span class="pc-surah">سوره ${meta.surahName}</span>
+            <span class="pc-surah">سوره ${escapeHtml(meta.surahName)}</span>
             ${sharedBadge}
           </div>
           <div class="pc-meta">
@@ -1517,15 +1933,15 @@ function buildUnitCardHTML(uid, daysSince) {
       </div>
       ${noteHtml}
       <div class="action-row">
-        <button class="act-btn act-good" onclick="recordReview('${uid}', 'good')">
+        <button class="act-btn act-good" onclick="recordReview('${uid}', 'good', this)">
           <span>روان و عالی</span>
           <small>${goodHint}</small>
         </button>
-        <button class="act-btn act-mid" onclick="recordReview('${uid}', 'mid')">
+        <button class="act-btn act-mid" onclick="recordReview('${uid}', 'mid', this)">
           <span>متوسط</span>
           <small>${midHint}</small>
         </button>
-        <button class="act-btn act-weak" onclick="recordReview('${uid}', 'weak')">
+        <button class="act-btn act-weak" onclick="recordReview('${uid}', 'weak', this)">
           <span>لغزش / ترمیم</span>
           <small>${weakHint}</small>
         </button>
@@ -1533,8 +1949,108 @@ function buildUnitCardHTML(uid, daysSince) {
     </div>`;
 }
 
-function escapeHtml(str) {
-  return String(str).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+// Quick Jump Search
+function openQuickJumpModal() {
+  document.getElementById("quickJumpInput").value = "";
+  renderQuickJumpResults();
+  openModal("quickJumpModal");
+  setTimeout(() => document.getElementById("quickJumpInput").focus(), 120);
+}
+
+function renderQuickJumpResults() {
+  const raw = document.getElementById("quickJumpInput").value;
+  const q = normalizeArFa(raw);
+  const out = document.getElementById("quickJumpResults");
+  const lvlNames = ["خارج از چرخه", "بازحفظ", "مرور فعال", "ملکه"];
+  const today = getTodayStr();
+  const reviewedToday = getTodayReviewedSet();
+
+  if (!q) {
+    out.innerHTML = `<div style="font-size:0.8rem; color:var(--text-muted); text-align:center; padding:14px;">
+      شماره صفحه (۱ تا ۶۰۴)، نام سوره یا کلمه‌ای از یادداشت‌هایتان را بنویسید.
+    </div>`;
+    return;
+  }
+
+  let html = "";
+
+  // 1. Exact page number match
+  const num = parseInt(q, 10);
+  if (!isNaN(num) && String(num) === q && num >= 1 && num <= 604) {
+    const uids = PAGE_UNITS[num];
+    html += `<div style="font-size:0.76rem; font-weight:800; color:var(--text-muted);">صفحه ${toFa(num)} (جزء ${toFa(UNIT_META[uids[0]].juz)})</div>`;
+    for (const uid of uids) {
+      const u = state.units[uid];
+      const meta = UNIT_META[uid];
+      const d = getDaysUntilNextDue(uid, today, reviewedToday);
+      const dueTxt = u.level === 0 ? "خارج از چرخه" : (d === 0 ? "نوبت امروز" : (d === 1 ? "نوبت فردا" : `${toFa(d)} روز تا نوبت`));
+      html += `
+        <div class="shared-unit-row" onclick="switchModal('quickJumpModal', 'unitModal'); openUnitModal('${uid}')">
+          <div>
+            <div style="font-weight:800; font-size:0.9rem;">ص ${toFa(meta.page)} — سوره ${escapeHtml(meta.surahName)}</div>
+            <div style="font-size:0.74rem; color:var(--text-muted);">${dueTxt}${u.note ? ' • 📝 ' + escapeHtml(u.note) : ''}</div>
+          </div>
+          <span class="pill pill-${u.level}">${lvlNames[u.level]}</span>
+        </div>`;
+    }
+  }
+
+  // 2. Surah name matches
+  const matchingSurahs = SURAHS.filter(s => normalizeArFa(s.name).includes(q) || String(s.id) === q).slice(0, 8);
+  if (matchingSurahs.length > 0) {
+    html += `<div style="font-size:0.76rem; font-weight:800; color:var(--text-muted); margin-top:4px;">سوره‌ها</div>`;
+    for (const s of matchingSurahs) {
+      const uids = SURAH_UNITS[s.id];
+      const rangeTxt = s.start === s.end ? `ص ${toFa(s.start)}` : `ص ${toFa(s.start)} تا ${toFa(s.end)}`;
+      const action = uids.length === 1
+        ? `switchModal('quickJumpModal', 'unitModal'); openUnitModal('${uids[0]}')`
+        : `jumpToSurahInSetup('${escapeHtml(s.name)}')`;
+      html += `
+        <div class="shared-unit-row" onclick="${action}">
+          <div>
+            <div style="font-weight:800; font-size:0.9rem;">${toFa(s.id)}. سوره ${escapeHtml(s.name)}</div>
+            <div style="font-size:0.74rem; color:var(--text-muted);">${rangeTxt} (${toFa(uids.length)} بخش)</div>
+          </div>
+          <span class="pill pill-0">${uids.length === 1 ? 'ویرایش' : 'چیدمان'}</span>
+        </div>`;
+    }
+  }
+
+  // 3. Notes matches
+  const noteMatches = [];
+  for (const uid of UNITS) {
+    const u = state.units[uid];
+    if (u.note && normalizeArFa(u.note).includes(q)) {
+      noteMatches.push(uid);
+      if (noteMatches.length >= 10) break;
+    }
+  }
+  if (noteMatches.length > 0) {
+    html += `<div style="font-size:0.76rem; font-weight:800; color:var(--text-muted); margin-top:4px;">یادداشت‌های منطبق</div>`;
+    for (const uid of noteMatches) {
+      const u = state.units[uid];
+      const meta = UNIT_META[uid];
+      html += `
+        <div class="shared-unit-row" onclick="switchModal('quickJumpModal', 'unitModal'); openUnitModal('${uid}')">
+          <div style="min-width:0;">
+            <div style="font-weight:800; font-size:0.88rem;">ص ${toFa(meta.page)} — سوره ${escapeHtml(meta.surahName)}</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">📝 ${escapeHtml(u.note)}</div>
+          </div>
+          <span class="pill pill-${u.level}">${lvlNames[u.level]}</span>
+        </div>`;
+    }
+  }
+
+  out.innerHTML = html || `<div style="text-align:center; padding:16px; color:var(--text-muted); font-size:0.82rem;">موردی یافت نشد.</div>`;
+}
+
+function jumpToSurahInSetup(surahName) {
+  closeModal("quickJumpModal");
+  switchTab("setup");
+  const surahBtn = document.querySelectorAll(".subtab")[0];
+  switchSetupMode("surah", surahBtn);
+  document.getElementById("surahSearch").value = surahName;
+  renderSurahList();
 }
 
 function getBulkTimingMode() {
@@ -1544,6 +2060,7 @@ function getBulkTimingMode() {
 
 function assignUnitsBulk(unitIds, targetLevel, labelText) {
   saveUndoPoint();
+  triggerHaptic(10);
   const today = getTodayStr();
   const timing = getBulkTimingMode();
   const activeCycle = Math.max(5, Number(state.settings.activeCycle) || 10);
@@ -1567,9 +2084,7 @@ function assignUnitsBulk(unitIds, targetLevel, labelText) {
 
   saveState();
   const lvlNames = ["خارج از چرخه", "بازحفظ (سطح ۱)", "مرور فعال (سطح ۲)", "ملکه (سطح ۳)"];
-  renderSurahList();
-  renderJuzGrids();
-  renderPageGrid();
+  renderActiveTab();
   showToast(`${labelText} (${toFa(unitIds.length)} بخش) ← ${lvlNames[targetLevel]}`, true);
 }
 
@@ -1577,7 +2092,7 @@ function renderSurahList() {
   const q = normalizeArFa(document.getElementById("surahSearch").value);
   const filtered = SURAHS.filter(s => {
     if (!q) return true;
-    return normalizeArFa(s.name).includes(q) || String(s.id) === q || toFa(s.id) === q;
+    return normalizeArFa(s.name).includes(q) || String(s.id) === q;
   });
 
   const html = filtered.map(s => {
@@ -1590,7 +2105,7 @@ function renderSurahList() {
     return `
       <div class="surah-item">
         <div class="surah-top">
-          <span class="surah-name">${toFa(s.id)}. سوره ${s.name}</span>
+          <span class="surah-name">${toFa(s.id)}. سوره ${escapeHtml(s.name)}</span>
           <span class="surah-range">${rangeTxt}</span>
         </div>
         <div class="surah-actions">
@@ -1611,7 +2126,9 @@ function assignSurah(surahId, lvl) {
   assignUnitsBulk(SURAH_UNITS[surahId], lvl, `سوره ${s.name}`);
 }
 
-function buildJuzGridHTML() {
+function renderJuzGrid(targetId) {
+  const el = document.getElementById(targetId);
+  if (!el) return;
   let html = "";
   for (let j = 1; j <= 30; j++) {
     const [sp, ep] = getJuzRange(j);
@@ -1634,13 +2151,7 @@ function buildJuzGridHTML() {
         </div>
       </div>`;
   }
-  return html;
-}
-function renderJuzGrids() {
-  const s1 = document.getElementById("setupJuzGrid");
-  if (s1) s1.innerHTML = buildJuzGridHTML();
-  const s2 = document.getElementById("statsJuzGrid");
-  if (s2) s2.innerHTML = buildJuzGridHTML();
+  el.innerHTML = html;
 }
 
 function openJuzModal(j) {
@@ -1656,13 +2167,12 @@ function openJuzModal(j) {
   document.getElementById("jmTitle").textContent = `مدیریت جزء ${toFa(j)}`;
   document.getElementById("jmInfo").textContent =
     `صفحات ${toFa(sp)} تا ${toFa(ep)} (${toFa(uids.length)} بخش) — ملکه: ${toFa(c3)} | فعال: ${toFa(c2)} | بازحفظ: ${toFa(c1)}`;
-  document.getElementById("juzModal").classList.add("open");
+  openModal("juzModal");
 }
 
 function applyJuzBulk(lvl) {
   closeModal("juzModal");
   assignUnitsBulk(getJuzUnits(activeJuzModal), lvl, `جزء ${toFa(activeJuzModal)}`);
-  renderStats();
 }
 
 function openJuzInGrid() {
@@ -1676,8 +2186,8 @@ function openJuzInGrid() {
 }
 
 function applyRangeLevel(lvl) {
-  let s = parseInt(document.getElementById("rangeStart").value, 10);
-  let e = parseInt(document.getElementById("rangeEnd").value, 10);
+  let s = parseInt(toEnDigits(document.getElementById("rangeStart").value), 10);
+  let e = parseInt(toEnDigits(document.getElementById("rangeEnd").value), 10);
   if (isNaN(s) && isNaN(e)) { showToast("لطفاً شماره صفحه شروع و پایان را وارد کنید.", false); return; }
   if (isNaN(e)) e = s;
   if (isNaN(s)) s = e;
@@ -1715,15 +2225,13 @@ function renderPageGrid() {
     if (lVal !== "all" && !levels.includes(Number(lVal))) continue;
 
     const uniqueLvls = Array.from(new Set(levels));
-    let cls = "c0";
-    if (uniqueLvls.length === 1) cls = `c${uniqueLvls[0]}`;
-    else cls = "cmixed";
+    let cls = uniqueLvls.length === 1 ? `c${uniqueLvls[0]}` : "cmixed";
 
     const hasNote = uids.some(id => state.units[id].note);
     const dotNote = hasNote ? `<span class="note-dot"></span>` : "";
     const surahLabel = uids.length > 1
-      ? `${UNIT_META[uids[0]].surahName} +${toFa(uids.length - 1)}`
-      : UNIT_META[uids[0]].surahName;
+      ? `${escapeHtml(UNIT_META[uids[0]].surahName)} +${toFa(uids.length - 1)}`
+      : escapeHtml(UNIT_META[uids[0]].surahName);
     const sharedDots = uids.length > 1
       ? `<div class="pg-dots">${levels.map(l => `<span class="pg-dot d${l}"></span>`).join("")}</div>`
       : "";
@@ -1753,9 +2261,9 @@ function openSharedPageModal(p) {
     const meta = UNIT_META[uid];
     const u = state.units[uid];
     return `
-      <div class="shared-unit-row" onclick="closeModal('sharedPageModal'); openUnitModal('${uid}')">
+      <div class="shared-unit-row" onclick="switchModal('sharedPageModal', 'unitModal'); openUnitModal('${uid}')">
         <div>
-          <div style="font-weight:800; font-size:0.93rem;">سوره ${meta.surahName}</div>
+          <div style="font-weight:800; font-size:0.93rem;">سوره ${escapeHtml(meta.surahName)}</div>
           <div style="font-size:0.75rem; color:var(--text-muted);">
             ${u.note ? '📝 ' + escapeHtml(u.note) : 'برای تغییر سطح یا یادداشت لمس کنید'}
           </div>
@@ -1763,7 +2271,7 @@ function openSharedPageModal(p) {
         <span class="pill pill-${u.level}">${lvlNames[u.level]}</span>
       </div>`;
   }).join("");
-  document.getElementById("sharedPageModal").classList.add("open");
+  openModal("sharedPageModal");
 }
 
 function openUnitModal(uid) {
@@ -1778,7 +2286,7 @@ function openUnitModal(uid) {
   document.getElementById("umInterval").value = u.interval || state.settings.activeCycle;
   document.getElementById("umReadySelect").value = "keep";
   setModalLevel(u.level, false);
-  document.getElementById("unitModal").classList.add("open");
+  openModal("unitModal");
 }
 
 function setModalLevel(lvl, adjustDefault = true) {
@@ -1797,35 +2305,44 @@ function setModalLevel(lvl, adjustDefault = true) {
 function saveUnitModal() {
   if (!editingUid) return;
   saveUndoPoint();
+  triggerHaptic(10);
+  const today = getTodayStr();
   const u = state.units[editingUid];
   const oldLvl = u.level;
   u.level = modalSelectedLevel;
-  u.note = document.getElementById("umNote").value.trim();
+  u.note = document.getElementById("umNote").value.trim().slice(0, 600);
 
   if (u.level === 1) {
     u.step = Number(document.getElementById("umLadderStep").value) || 0;
     u.interval = LADDER_GAPS[u.step];
-    if (oldLvl !== 1) u.lastReview = null;
+    if (oldLvl !== 1) {
+      u.lastReview = null;
+      if (state.history[today]) state.history[today] = state.history[today].filter(id => id !== editingUid);
+    }
   } else if (u.level === 2 || u.level === 3) {
     u.step = 0;
-    const iv = parseInt(document.getElementById("umInterval").value, 10);
+    const iv = parseInt(toEnDigits(document.getElementById("umInterval").value), 10);
     u.interval = Math.max(1, Math.min(90, isNaN(iv) ? state.settings.activeCycle : iv));
     const readyMode = document.getElementById("umReadySelect").value;
-    if (readyMode === "now") u.lastReview = null;
-    else if (readyMode === "today") u.lastReview = getTodayStr();
-    else if (oldLvl !== u.level && u.level === 3 && !u.lastReview) u.lastReview = getTodayStr();
+    if (readyMode === "now") {
+      u.lastReview = null;
+      // Remove from today's reviewed list so it genuinely appears in Today's queue right away
+      if (state.history[today]) state.history[today] = state.history[today].filter(id => id !== editingUid);
+    } else if (readyMode === "today") {
+      u.lastReview = today;
+    } else if (oldLvl !== u.level && u.level === 3 && !u.lastReview) {
+      u.lastReview = today;
+    }
   } else {
     u.step = 0;
   }
 
   saveState();
   closeModal("unitModal");
-  renderAll();
+  renderActiveTab();
   const meta = UNIT_META[editingUid];
   showToast(`تغییرات ص ${toFa(meta.page)} (${meta.surahName}) ذخیره شد.`, true);
 }
-
-function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
 function renderStats() {
   const st = computeStats();
@@ -1847,7 +2364,13 @@ function renderStats() {
     const wd = new Date(y, m - 1, d).getDay();
     days.push({ label: i === 0 ? "امروز" : FA_WEEKDAYS[wd].slice(0, 3), cnt });
   }
+  let activeDays30 = 0;
+  for (let i = 0; i < 30; i++) {
+    const ds = shiftDateStr(today, -i);
+    if ((state.history[ds] || []).length > 0) activeDays30++;
+  }
   document.getElementById("stReviews7d").textContent = toFa(sum7);
+  document.getElementById("stActiveDays30").textContent = toFa(activeDays30);
   document.getElementById("weekChart").innerHTML = days.map(d => {
     const h = Math.max(6, Math.round((d.cnt / maxDay) * 72));
     return `<div class="wc-col">
@@ -1857,20 +2380,62 @@ function renderStats() {
     </div>`;
   }).join("");
 
-  renderJuzGrids();
+  // Notes directory
+  const notedUids = UNITS.filter(uid => state.units[uid].note && state.units[uid].note.trim().length > 0);
+  const notesCard = document.getElementById("notesDirectoryCard");
+  if (notedUids.length > 0) {
+    notesCard.style.display = "block";
+    document.getElementById("notesDirectorySummary").textContent = `📝 یادداشت‌ها و متشابهات ثبت‌شده (${toFa(notedUids.length)} مورد)`;
+    const lvlNames = ["خارج", "بازحفظ", "فعال", "ملکه"];
+    document.getElementById("notesDirectoryList").innerHTML = notedUids.map(uid => {
+      const meta = UNIT_META[uid];
+      const u = state.units[uid];
+      return `
+        <div class="note-list-item" onclick="openUnitModal('${uid}')">
+          <div class="note-list-head">
+            <span>ص ${toFa(meta.page)} — سوره ${escapeHtml(meta.surahName)}</span>
+            <span class="pill pill-${u.level}">${lvlNames[u.level]}</span>
+          </div>
+          <div class="note-list-body">${escapeHtml(u.note)}</div>
+        </div>`;
+    }).join("");
+  } else {
+    notesCard.style.display = "none";
+  }
+
+  renderJuzGrid("statsJuzGrid");
 }
 
 function renderSettingsUI() {
   document.getElementById("setDailyCap").value = state.settings.dailyCap;
   document.getElementById("setActiveCycle").value = state.settings.activeCycle;
   document.getElementById("setMasterCycle").value = state.settings.masterCycle;
+  document.getElementById("setHaptic").checked = !!state.settings.haptic;
+
+  const lastBk = state.meta.lastBackup ? formatJalali(state.meta.lastBackup) : "هنوز ثبت نشده";
+  const kb = Math.max(1, Math.round((localStorage.getItem(STORAGE_KEY_V2) || "").length / 1024));
+  document.getElementById("backupStatusBar").innerHTML = `
+    <span>آخرین پشتیبان: <strong>${lastBk}</strong></span>
+    <span>حجم داده: ${toFa(kb)} کیلوبایت</span>`;
 }
+
 function saveSettingsFromUI() {
-  state.settings.dailyCap = Math.max(0, Math.min(100, parseInt(document.getElementById("setDailyCap").value, 10) || 0));
-  state.settings.activeCycle = Math.max(5, Math.min(30, parseInt(document.getElementById("setActiveCycle").value, 10) || 10));
-  state.settings.masterCycle = Math.max(15, Math.min(90, parseInt(document.getElementById("setMasterCycle").value, 10) || 30));
+  state.settings.dailyCap = Math.max(0, Math.min(100, parseInt(toEnDigits(document.getElementById("setDailyCap").value), 10) || 0));
+  state.settings.activeCycle = Math.max(5, Math.min(30, parseInt(toEnDigits(document.getElementById("setActiveCycle").value), 10) || 10));
+  state.settings.masterCycle = Math.max(15, Math.min(90, parseInt(toEnDigits(document.getElementById("setMasterCycle").value), 10) || 30));
+  state.settings.haptic = !!document.getElementById("setHaptic").checked;
   saveState();
+  triggerHaptic(8);
   showToast("تنظیمات ذخیره شد.", false);
+}
+
+function markBackupCompleted() {
+  state.meta.lastBackup = getTodayStr();
+  state.meta.backupDismissedDate = null;
+  saveState();
+  updateBackupDot();
+  if (currentTab === "today") renderToday();
+  if (currentTab === "settings") renderSettingsUI();
 }
 
 function exportCSV() {
@@ -1888,59 +2453,59 @@ function exportCSV() {
       meta.isShared ? "مشترک" : "مستقل",
       lvlNames[u.level],
       u.level === 1 ? `${u.step + 1} از 5 (${LADDER_LABELS[u.step]})` : "-",
-      u.level === 0 ? 0 : (u.level === 1 ? LADDER_GAPS[u.step] : u.interval),
+      u.level === 0 ? 0 : getUnitTargetGap(u),
       u.lastReview ? formatJalali(u.lastReview, false) : "",
       u.count || 0,
       u.note || ""
     ]);
   }
   const csvContent = "\uFEFF" + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\r\n");
-  downloadBlob(csvContent, `hafezyar-quran-v2.1-excel-${formatJalali(getTodayStr(), false).replace(/\//g,"-")}.csv`, "text/csv;charset=utf-8;");
+  downloadBlob(csvContent, `hafezyar-quran-v2.2-excel-${formatJalali(getTodayStr(), false).replace(/\//g,"-")}.csv`, "text/csv;charset=utf-8;");
   showToast("فایل اکسل (CSV) آماده دانلود شد.", false);
 }
 
-function buildCompactBackup() {
-  const activeUnits = {};
-  for (const uid of UNITS) {
-    const u = state.units[uid];
-    if (u.level !== 0 || u.count > 0 || u.note) activeUnits[uid] = u;
-  }
-  return JSON.stringify({
-    version: 2,
-    settings: state.settings,
-    units: activeUnits,
-    history: state.history
-  });
-}
-
 function exportJSON() {
-  downloadBlob(buildCompactBackup(), `hafezyar-quran-v2.1-backup-${formatJalali(getTodayStr(), false).replace(/\//g,"-")}.json`, "application/json;charset=utf-8;");
+  const payload = JSON.stringify(buildCompactStateObj());
+  downloadBlob(payload, `hafezyar-quran-v2.2-backup-${formatJalali(getTodayStr(), false).replace(/\//g,"-")}.json`, "application/json;charset=utf-8;");
+  markBackupCompleted();
   showToast("فایل پشتیبان JSON ذخیره شد.", false);
 }
 
 function copyTextBackup() {
-  const txt = buildCompactBackup();
+  const txt = JSON.stringify(buildCompactStateObj());
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(txt)
-      .then(() => showToast("متن پشتیبان کپی شد! می‌توانید در پیام‌های ذخیره‌شده یا یادداشت گوشی نگه دارید.", false))
+      .then(() => {
+        markBackupCompleted();
+        triggerHaptic(10);
+        showToast("متن پشتیبان کپی شد! در پیام‌های ذخیره‌شده یا یادداشت نگه دارید.", false);
+      })
       .catch(() => fallbackCopy(txt));
   } else {
     fallbackCopy(txt);
   }
 }
+
 function fallbackCopy(txt) {
   const ta = document.createElement("textarea");
   ta.value = txt;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
   document.body.appendChild(ta);
   ta.select();
-  try { document.execCommand("copy"); showToast("متن پشتیبان کپی شد.", false); }
-  catch (e) { showToast("کپی خودکار انجام نشد؛ از دکمه دانلود JSON استفاده کنید.", false); }
+  try {
+    document.execCommand("copy");
+    markBackupCompleted();
+    showToast("متن پشتیبان کپی شد.", false);
+  } catch (e) {
+    showToast("کپی خودکار انجام نشد؛ از دکمه دانلود JSON استفاده کنید.", false);
+  }
   document.body.removeChild(ta);
 }
 
 function openPasteModal() {
   document.getElementById("pasteBackupInput").value = "";
-  document.getElementById("pasteModal").classList.add("open");
+  openModal("pasteModal");
 }
 
 function restoreFromPastedText() {
@@ -1948,13 +2513,13 @@ function restoreFromPastedText() {
   if (!raw) { showToast("متنی وارد نشده است.", false); return; }
   try {
     const parsed = JSON.parse(raw);
-    if (!parsed.units && !parsed.pages) throw new Error("invalid");
+    if (!parsed || (!parsed.units && !parsed.pages)) throw new Error("invalid");
     saveUndoPoint();
     state = hydrateState(parsed);
     saveState();
     applyTheme();
-    renderAll();
     closeModal("pasteModal");
+    renderActiveTab();
     showToast("اطلاعات از متن پشتیبان با موفقیت بازیابی شد.", true);
   } catch (e) {
     showToast("متن پشتیبان معتبر نیست.", false);
@@ -1968,12 +2533,12 @@ function importJSON(event) {
   reader.onload = e => {
     try {
       const parsed = JSON.parse(e.target.result);
-      if (!parsed.units && !parsed.pages) throw new Error("invalid");
+      if (!parsed || (!parsed.units && !parsed.pages)) throw new Error("invalid");
       saveUndoPoint();
       state = hydrateState(parsed);
       saveState();
       applyTheme();
-      renderAll();
+      renderActiveTab();
       showToast("پشتیبان با موفقیت بازیابی شد.", true);
     } catch (err) {
       showToast("فایل انتخاب‌شده معتبر نیست.", false);
@@ -1994,42 +2559,72 @@ function downloadBlob(content, filename, mime) {
   setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 300);
 }
 
+function openResetModal() {
+  openModal("resetModal");
+}
 
-function resetAllData() {
-  if (!confirm("آیا مطمئن هستید؟ تمام اطلاعات مرور و یادداشت‌ها پاک می‌شود.")) return;
+function confirmResetAllData() {
   saveUndoPoint();
   const dark = state.settings.dark;
+  const haptic = state.settings.haptic;
   state = createDefaultState();
   state.settings.dark = dark;
+  state.settings.haptic = haptic;
   saveState();
-  renderAll();
+  closeModal("resetModal");
+  renderActiveTab();
   showToast("همه داده‌ها پاک شد.", true);
 }
 
-function renderAll() {
-  renderToday();
-  renderSurahList();
-  renderJuzGrids();
-  renderPageGrid();
-  renderStats();
-  renderSettingsUI();
+function updateHeaderDate() {
+  const today = getTodayStr();
+  const [y, m, d] = today.split("-").map(Number);
+  const wd = FA_WEEKDAYS[new Date(y, m - 1, d).getDay()];
+  document.getElementById("headerDate").textContent = `${wd} ${formatJalali(today)} • نسخه ۲.۲ (صفحه–سوره)`;
 }
 
-// Register PWA Service Worker if hosted on HTTPS
+function checkDayRollover() {
+  const today = getTodayStr();
+  if (today !== lastRenderedDate) {
+    lastRenderedDate = today;
+    updateHeaderDate();
+    renderActiveTab();
+  }
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") checkDayRollover();
+});
+window.addEventListener("focus", checkDayRollover);
+setInterval(checkDayRollover, 60000);
+
+// Request persistent storage so Android Chrome doesn't evict localStorage under low disk space
+if (navigator.storage && navigator.storage.persist) {
+  navigator.storage.persist().catch(() => {});
+}
+
+// Register PWA Service Worker with clean update pickup
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+    const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.register("./sw.js").then(reg => {
+      reg.update().catch(() => {});
+    }).catch(() => {});
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (hadController && !refreshing) {
+        refreshing = true;
+        window.location.reload();
+      }
+    });
   });
 }
 
 (function init() {
-  const today = getTodayStr();
-  const [y, m, d] = today.split("-").map(Number);
-  const wd = FA_WEEKDAYS[new Date(y, m - 1, d).getDay()];
-  document.getElementById("headerDate").textContent = `${wd} ${formatJalali(today)} • نسخه ۲.۱ (صفحه–سوره)`;
+  updateHeaderDate();
   applyTheme();
   populateJuzFilter();
-  renderAll();
+  renderActiveTab();
 })();
 </script>
 </body>
