@@ -11,7 +11,7 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2314532D'/%3E%3Cpath d='M32 34h26c6 0 10 4 10 10v52c-4-4-10-6-16-6H32V34zm64 0H70c-6 0-10 4-10 10v52c4-4 10-6 16-6h20V34z' fill='%23FEF3C7'/%3E%3C/svg%3E">
-<title>حافظ‌یار قرآن (نسخه ۲.۲) | مدیریت هوشمند مرور قرآن</title>
+<title>حافظ‌یار قرآن (نسخه ۲.۳) | مدیریت هوشمند مرور قرآن</title>
 <style>
   :root {
     --bg: #F6F4EE;
@@ -658,7 +658,7 @@
   <div class="topbar-row">
     <div class="brand">
       <h1>حافظ‌یار قرآن</h1>
-      <div class="date-sub" id="headerDate">مصحف ۶۰۴ صفحه • نسخه ۲.۲ (صفحه–سوره)</div>
+      <div class="date-sub" id="headerDate">مصحف ۶۰۴ صفحه • نسخه ۲.۳ (صفحه–سوره)</div>
     </div>
     <div class="topbar-actions">
       <button class="icon-btn" onclick="openQuickJumpModal()" title="جستجوی سریع صفحه، سوره یا یادداشت" aria-label="جستجوی سریع">🔍</button>
@@ -724,15 +724,15 @@
       <strong>تنظیم زمان شروع هنگام تخصیص دسته‌جمعی:</strong>
       <label>
         <input type="radio" name="bulkTiming" value="smart" checked>
-        <span>هوشمند (ملکه از ۳۰ روز بعد نوبت بگیرد؛ مرور فعال آماده صف باشد)</span>
-      </label>
-      <label>
-        <input type="radio" name="bulkTiming" value="ready">
-        <span>همه همین الان در صف مرور قرار بگیرند</span>
+        <span>پخش هوشمند از بعد از امروز (بازحفظ: فردا • فعال: ۲ تا ۵ روز • ملکه: پخش تا ۳۰ روز)</span>
       </label>
       <label>
         <input type="radio" name="bulkTiming" value="fresh">
-        <span>تازه مرور شده‌اند (شروع نوبت از دوره کامل بعدی)</span>
+        <span>پس از دوره استاندارد (بازحفظ: فردا • فعال: ۱۰ روز • ملکه: ۳۰ روز)</span>
+      </label>
+      <label>
+        <input type="radio" name="bulkTiming" value="ready">
+        <span>ورود فوری به صف امروز</span>
       </label>
     </div>
 
@@ -865,7 +865,7 @@
       <div class="setting-row">
         <div class="setting-info">
           <strong>دوره استاندارد مرور فعال (روز)</strong>
-          <small>پیش‌فرض: ۱۰ روز</small>
+          <small>پیش‌فرض: ۱۰ روز (ورود مستقیم ابتدا پس از ۲ روز تثبیت می‌شود)</small>
         </div>
         <input type="number" inputmode="numeric" id="setActiveCycle" class="input" style="width:84px; text-align:center;" min="5" max="30" onchange="saveSettingsFromUI()">
       </div>
@@ -914,7 +914,7 @@
         <button class="btn btn-danger btn-block" onclick="openResetModal()">🗑️ پاک‌سازی کامل و شروع از صفر</button>
       </div>
       <div style="font-size:0.72rem; color:var(--text-muted); text-align:center; margin-top:12px;">
-        حافظ‌یار قرآن • نسخه ۲.۲ آفلاین (PWA) • کلید حافظه سازگار با نسخه ۲
+        حافظ‌یار قرآن • نسخه ۲.۳ آفلاین (PWA) • کلید حافظه سازگار با نسخه ۲
       </div>
     </div>
   </section>
@@ -988,8 +988,8 @@
     <div id="umLadderRow" style="display:none; margin-bottom:10px;">
       <label class="form-label" for="umLadderStep">پله فعلی نردبان بازحفظ (۱ تا ۵):</label>
       <select id="umLadderStep">
-        <option value="0">پله ۱ — روز ۰ (شروع بازحفظ)</option>
-        <option value="1">پله ۲ — روز ۱</option>
+        <option value="0">پله ۱ — روز ۰ (شروع امروز)</option>
+        <option value="1">پله ۲ — روز ۱ (مرور فردا)</option>
         <option value="2">پله ۳ — روز ۳</option>
         <option value="3">پله ۴ — روز ۶</option>
         <option value="4">پله ۵ — روز ۱۰ (پله آخر)</option>
@@ -997,20 +997,17 @@
     </div>
 
     <div id="umIntervalRow" style="display:none; margin-bottom:10px;">
-      <div class="form-row">
-        <div style="flex:1">
-          <label class="form-label" for="umInterval">دوره مرور (روز)</label>
-          <input type="number" inputmode="numeric" id="umInterval" class="input" min="1" max="90">
-        </div>
-        <div style="flex:1">
-          <label class="form-label" for="umReadySelect">وضعیت نوبت فعلی</label>
-          <select id="umReadySelect">
-            <option value="keep">تغییر نکند</option>
-            <option value="now">الان آماده مرور باشد</option>
-            <option value="today">تازه مرور شده (از امروز حساب شود)</option>
-          </select>
-        </div>
-      </div>
+      <label class="form-label" for="umInterval">دوره مرور (روز)</label>
+      <input type="number" inputmode="numeric" id="umInterval" class="input" min="1" max="90">
+    </div>
+
+    <div id="umReadyRow" style="display:none; margin-bottom:10px;">
+      <label class="form-label" for="umReadySelect">وضعیت نوبت فعلی</label>
+      <select id="umReadySelect">
+        <option value="keep">خودکار (حفظ نوبت فعلی / در تغییر سطح: بعد از امروز)</option>
+        <option value="today">از امروز حساب شود (شروع دوره جدید از الان)</option>
+        <option value="now">همین امروز در صف مرور بیاید</option>
+      </select>
     </div>
 
     <div style="margin-bottom:14px;">
@@ -1080,11 +1077,13 @@
 
 <script>
 const SURAHS = [{"id":1,"name":"الفاتحة","start":1,"end":1},{"id":2,"name":"البقرة","start":2,"end":49},{"id":3,"name":"آل عمران","start":50,"end":76},{"id":4,"name":"النساء","start":77,"end":106},{"id":5,"name":"المائدة","start":106,"end":127},{"id":6,"name":"الأنعام","start":128,"end":150},{"id":7,"name":"الأعراف","start":151,"end":176},{"id":8,"name":"الأنفال","start":177,"end":186},{"id":9,"name":"التوبة","start":187,"end":207},{"id":10,"name":"يونس","start":208,"end":221},{"id":11,"name":"هود","start":221,"end":235},{"id":12,"name":"يوسف","start":235,"end":248},{"id":13,"name":"الرعد","start":249,"end":255},{"id":14,"name":"إبراهيم","start":255,"end":261},{"id":15,"name":"الحجر","start":262,"end":267},{"id":16,"name":"النحل","start":267,"end":281},{"id":17,"name":"الإسراء","start":282,"end":293},{"id":18,"name":"الكهف","start":293,"end":304},{"id":19,"name":"مريم","start":305,"end":312},{"id":20,"name":"طه","start":312,"end":321},{"id":21,"name":"الأنبياء","start":322,"end":331},{"id":22,"name":"الحج","start":332,"end":341},{"id":23,"name":"المؤمنون","start":342,"end":349},{"id":24,"name":"النور","start":350,"end":359},{"id":25,"name":"الفرقان","start":359,"end":366},{"id":26,"name":"الشعراء","start":367,"end":376},{"id":27,"name":"النمل","start":377,"end":385},{"id":28,"name":"القصص","start":385,"end":396},{"id":29,"name":"العنكبوت","start":396,"end":404},{"id":30,"name":"الروم","start":404,"end":410},{"id":31,"name":"لقمان","start":411,"end":414},{"id":32,"name":"السجدة","start":415,"end":417},{"id":33,"name":"الأحزاب","start":418,"end":427},{"id":34,"name":"سبأ","start":428,"end":434},{"id":35,"name":"فاطر","start":434,"end":440},{"id":36,"name":"يس","start":440,"end":445},{"id":37,"name":"الصافات","start":446,"end":452},{"id":38,"name":"ص","start":453,"end":458},{"id":39,"name":"الزمر","start":458,"end":467},{"id":40,"name":"غافر","start":467,"end":476},{"id":41,"name":"فصلت","start":477,"end":482},{"id":42,"name":"الشورى","start":483,"end":489},{"id":43,"name":"الزخرف","start":489,"end":495},{"id":44,"name":"الدخان","start":496,"end":498},{"id":45,"name":"الجاثية","start":499,"end":502},{"id":46,"name":"الأحقاف","start":502,"end":506},{"id":47,"name":"محمد","start":507,"end":510},{"id":48,"name":"الفتح","start":511,"end":515},{"id":49,"name":"الحجرات","start":515,"end":517},{"id":50,"name":"ق","start":518,"end":520},{"id":51,"name":"الذاريات","start":520,"end":523},{"id":52,"name":"الطور","start":523,"end":525},{"id":53,"name":"النجم","start":526,"end":528},{"id":54,"name":"القمر","start":528,"end":531},{"id":55,"name":"الرحمن","start":531,"end":534},{"id":56,"name":"الواقعة","start":534,"end":537},{"id":57,"name":"الحديد","start":537,"end":541},{"id":58,"name":"المجادلة","start":542,"end":545},{"id":59,"name":"الحشر","start":545,"end":548},{"id":60,"name":"الممتحنة","start":549,"end":551},{"id":61,"name":"الصف","start":551,"end":552},{"id":62,"name":"الجمعة","start":553,"end":554},{"id":63,"name":"المنافقون","start":554,"end":555},{"id":64,"name":"التغابن","start":556,"end":557},{"id":65,"name":"الطلاق","start":558,"end":559},{"id":66,"name":"التحريم","start":560,"end":561},{"id":67,"name":"الملك","start":562,"end":564},{"id":68,"name":"القلم","start":564,"end":566},{"id":69,"name":"الحاقة","start":566,"end":568},{"id":70,"name":"المعارج","start":568,"end":570},{"id":71,"name":"نوح","start":570,"end":571},{"id":72,"name":"الجن","start":572,"end":573},{"id":73,"name":"المزمل","start":574,"end":575},{"id":74,"name":"المدثر","start":575,"end":577},{"id":75,"name":"القيامة","start":577,"end":578},{"id":76,"name":"الإنسان","start":578,"end":580},{"id":77,"name":"المرسلات","start":580,"end":581},{"id":78,"name":"النبأ","start":582,"end":583},{"id":79,"name":"النازعات","start":583,"end":584},{"id":80,"name":"عبس","start":585,"end":585},{"id":81,"name":"التكوير","start":586,"end":586},{"id":82,"name":"الانفطار","start":587,"end":587},{"id":83,"name":"المطففين","start":587,"end":589},{"id":84,"name":"الانشقاق","start":589,"end":589},{"id":85,"name":"البروج","start":590,"end":590},{"id":86,"name":"الطارق","start":591,"end":591},{"id":87,"name":"الأعلى","start":591,"end":592},{"id":88,"name":"الغاشية","start":592,"end":592},{"id":89,"name":"الفجر","start":593,"end":594},{"id":90,"name":"البلد","start":594,"end":594},{"id":91,"name":"الشمس","start":595,"end":595},{"id":92,"name":"الليل","start":595,"end":596},{"id":93,"name":"الضحى","start":596,"end":596},{"id":94,"name":"الشرح","start":596,"end":596},{"id":95,"name":"التين","start":597,"end":597},{"id":96,"name":"العلق","start":597,"end":597},{"id":97,"name":"القدر","start":598,"end":598},{"id":98,"name":"البينة","start":598,"end":599},{"id":99,"name":"الزلزلة","start":599,"end":599},{"id":100,"name":"العاديات","start":599,"end":600},{"id":101,"name":"القارعة","start":600,"end":600},{"id":102,"name":"التكاثر","start":600,"end":600},{"id":103,"name":"العصر","start":601,"end":601},{"id":104,"name":"الهمزة","start":601,"end":601},{"id":105,"name":"الفيل","start":601,"end":601},{"id":106,"name":"قريش","start":602,"end":602},{"id":107,"name":"الماعون","start":602,"end":602},{"id":108,"name":"الكوثر","start":602,"end":602},{"id":109,"name":"الكافرون","start":603,"end":603},{"id":110,"name":"النصر","start":603,"end":603},{"id":111,"name":"المسد","start":603,"end":603},{"id":112,"name":"الإخلاص","start":604,"end":604},{"id":113,"name":"الفلق","start":604,"end":604},{"id":114,"name":"الناس","start":604,"end":604}];
+
 // Storage key preserved for seamless zero-loss upgrade across v2.x
 const STORAGE_KEY_V2 = "hafezyar_v2_state";
 const STORAGE_KEY_V1 = "hafezyar_v1_state";
 const LADDER_GAPS = [0, 1, 2, 3, 4];
 const LADDER_LABELS = ["روز ۰", "روز ۱", "روز ۳", "روز ۶", "روز ۱۰"];
+const ACTIVE_TRIAL_DAYS = 2;
 const SECTION_PAGE_SIZE = 25;
 const MAX_UNDO_STACK = 5;
 
@@ -1199,6 +1198,13 @@ function formatJalali(dateStr, withMonthName = true) {
   return `${jy}/${String(jm).padStart(2,"0")}/${String(jd).padStart(2,"0")}`;
 }
 
+function formatDueCountdown(days) {
+  if (days === null || days === undefined) return "خارج از چرخه";
+  if (days <= 0) return "امروز";
+  if (days === 1) return "فردا";
+  return `${toFa(days)} روز دیگر`;
+}
+
 function defaultUnitData() {
   return { level: 0, step: 0, interval: 10, lastReview: null, count: 0, note: "" };
 }
@@ -1309,6 +1315,7 @@ let sectionLimits = { 1: SECTION_PAGE_SIZE, 2: SECTION_PAGE_SIZE, 3: SECTION_PAG
 let undoStack = [];
 let toastTimer = null;
 let editingUid = null;
+let editingOldLevel = 0;
 let modalSelectedLevel = 0;
 let activeJuzModal = 1;
 let recordingLock = new Set();
@@ -1483,7 +1490,7 @@ function getTodayReviewedSet() {
   return new Set(state.history[getTodayStr()] || []);
 }
 
-// Fixed v2.2: Level 1 now honors explicit u.interval (e.g. 1 day after 'weak' rating)
+// Level 1 honors explicit u.interval (e.g. 1 day after entry or 'weak' rating)
 function getUnitTargetGap(u) {
   const activeCycle = Math.max(5, Number(state.settings.activeCycle) || 10);
   const masterCycle = Math.max(15, Number(state.settings.masterCycle) || 30);
@@ -1497,7 +1504,7 @@ function getUnitTargetGap(u) {
   return 9999;
 }
 
-// Strict due check: true ONLY when genuinely due today (or never reviewed yet)
+// Strict due check: true ONLY when genuinely due today (or explicitly queued with no lastReview)
 function isUnitDueToday(uid, today, reviewedToday) {
   const u = state.units[uid];
   if (u.level === 0 || reviewedToday.has(uid)) return false;
@@ -1655,22 +1662,41 @@ function recordReview(uid, rating, cardBtn) {
         msg = `${label} برای مرور مجدد فردا تنظیم شد`;
       }
     } else if (u.level === 2) {
+      const isTrial = u.interval < activeCycle;
       if (rating === "good") {
-        if (u.interval < activeCycle) u.interval = activeCycle;
-        else if (u.interval < Math.round(activeCycle * 1.4)) u.interval = Math.round(activeCycle * 1.4);
-        else if (u.interval < Math.round(activeCycle * 2.1)) u.interval = Math.round(activeCycle * 2.1);
-        else if (u.interval < masterCycle) u.interval = masterCycle;
-        else {
+        if (isTrial) {
+          u.interval = activeCycle;
+          msg = `${label} تثبیت شد • ورود به چرخه ${toFa(activeCycle)} روزه`;
+        } else if (u.interval < Math.round(activeCycle * 1.4)) {
+          u.interval = Math.round(activeCycle * 1.4);
+          msg = `${label} عالی بود • نوبت بعدی: ${toFa(u.interval)} روز بعد`;
+        } else if (u.interval < Math.round(activeCycle * 2.1)) {
+          u.interval = Math.round(activeCycle * 2.1);
+          msg = `${label} عالی بود • نوبت بعدی: ${toFa(u.interval)} روز بعد`;
+        } else if (u.interval < masterCycle) {
+          u.interval = masterCycle;
+          msg = `${label} عالی بود • نوبت بعدی: ${toFa(u.interval)} روز بعد`;
+        } else {
           u.level = 3; u.interval = masterMax;
           msg = `🌟 ${label} به سطح «ملکه» رسید (دوره ${toFa(masterMax)} روزه)`;
         }
-        if (!msg) msg = `${label} عالی بود • نوبت بعدی: ${toFa(u.interval)} روز بعد`;
       } else if (rating === "mid") {
-        u.interval = activeCycle;
-        msg = `${label} ثبت شد • ماندن در چرخه ${toFa(activeCycle)} روزه`;
+        if (isTrial) {
+          const stay = u.interval <= ACTIVE_TRIAL_DAYS ? ACTIVE_TRIAL_DAYS : Math.min(u.interval, 3);
+          u.interval = stay;
+          msg = `${label} ثبت شد • تکرار تثبیت اولیه در ${toFa(stay)} روز بعد`;
+        } else {
+          u.interval = activeCycle;
+          msg = `${label} ثبت شد • ماندن در چرخه ${toFa(activeCycle)} روزه`;
+        }
       } else {
-        u.interval = 3;
-        msg = `${label} با دوره کوتاه ۳ روزه ثبت شد`;
+        if (isTrial) {
+          u.interval = 1;
+          msg = `${label} برای ترمیم مجدد فردا تنظیم شد`;
+        } else {
+          u.interval = 3;
+          msg = `${label} با دوره کوتاه ۳ روزه ثبت شد`;
+        }
       }
     } else if (u.level === 3) {
       if (rating === "good") {
@@ -1878,16 +1904,19 @@ function renderToday() {
 function buildUnitCardHTML(uid, daysSince) {
   const meta = UNIT_META[uid];
   const u = state.units[uid];
-  const lvlName = u.level === 1 ? "بازحفظ" : (u.level === 2 ? "مرور فعال" : "ملکه");
-  const statusInfo = u.level === 1
-    ? `پله ${toFa(u.step + 1)} از ۵ (${LADDER_LABELS[u.step]})`
-    : `دوره ${toFa(u.interval)} روزه`;
-  const recencyInfo = daysSince === null ? "اولین مرور در سیستم"
-    : (daysSince === 0 ? "مرور امروز" : `${toFa(daysSince)} روز از آخرین مرور`);
-
   const activeCycle = Math.max(5, Number(state.settings.activeCycle) || 10);
   const masterCycle = Math.max(15, Number(state.settings.masterCycle) || 30);
   const masterMax = Math.max(masterCycle + 15, 45);
+  const isTrialActive = u.level === 2 && u.interval < activeCycle;
+
+  const lvlName = u.level === 1 ? "بازحفظ" : (u.level === 2 ? "مرور فعال" : "ملکه");
+  const statusInfo = u.level === 1
+    ? `پله ${toFa(u.step + 1)} از ۵ (${LADDER_LABELS[u.step]})`
+    : (isTrialActive ? `تثبیت اولیه (${toFa(u.interval)} روزه)` : `دوره ${toFa(u.interval)} روزه`);
+
+  const recencyInfo = (daysSince === null || (u.count || 0) === 0)
+    ? "اولین مرور زمان‌بندی‌شده"
+    : (daysSince === 0 ? "مرور امروز" : `${toFa(daysSince)} روز از آخرین مرور`);
 
   let goodHint = "", midHint = "", weakHint = "";
   if (u.level === 1) {
@@ -1895,15 +1924,21 @@ function buildUnitCardHTML(uid, daysSince) {
     midHint = "تکرار پله";
     weakHint = "مرور فردا";
   } else if (u.level === 2) {
-    if (u.interval >= masterCycle) goodHint = "← ملکه";
-    else {
-      const next = u.interval < activeCycle ? activeCycle
-        : (u.interval < Math.round(activeCycle * 1.4) ? Math.round(activeCycle * 1.4)
-        : (u.interval < Math.round(activeCycle * 2.1) ? Math.round(activeCycle * 2.1) : masterCycle));
-      goodHint = `${toFa(next)} روز بعد`;
+    if (isTrialActive) {
+      goodHint = `← ${toFa(activeCycle)} روز بعد`;
+      const stay = u.interval <= ACTIVE_TRIAL_DAYS ? ACTIVE_TRIAL_DAYS : Math.min(u.interval, 3);
+      midHint = `${toFa(stay)} روز بعد`;
+      weakHint = "مرور فردا";
+    } else {
+      if (u.interval >= masterCycle) goodHint = "← ملکه";
+      else {
+        const next = u.interval < Math.round(activeCycle * 1.4) ? Math.round(activeCycle * 1.4)
+          : (u.interval < Math.round(activeCycle * 2.1) ? Math.round(activeCycle * 2.1) : masterCycle);
+        goodHint = `${toFa(next)} روز بعد`;
+      }
+      midHint = `${toFa(activeCycle)} روز بعد`;
+      weakHint = "۳ روز بعد";
     }
-    midHint = `${toFa(activeCycle)} روز بعد`;
-    weakHint = "۳ روز بعد";
   } else {
     goodHint = `${toFa(masterMax)} روز بعد`;
     midHint = `${toFa(Math.max(14, Math.round(masterCycle * 0.7)))} روز بعد`;
@@ -2059,33 +2094,88 @@ function getBulkTimingMode() {
 }
 
 function assignUnitsBulk(unitIds, targetLevel, labelText) {
+  if (!unitIds || unitIds.length === 0) return;
   saveUndoPoint();
   triggerHaptic(10);
   const today = getTodayStr();
   const timing = getBulkTimingMode();
   const activeCycle = Math.max(5, Number(state.settings.activeCycle) || 10);
   const masterCycle = Math.max(15, Number(state.settings.masterCycle) || 30);
+  const count = unitIds.length;
+  const maxActiveSpread = Math.min(5, Math.max(ACTIVE_TRIAL_DAYS, activeCycle - 1), 1 + count);
 
-  for (const uid of unitIds) {
+  for (let idx = 0; idx < count; idx++) {
+    const uid = unitIds[idx];
     const u = state.units[uid];
     u.level = targetLevel;
+
     if (targetLevel === 0) {
-      u.step = 0; u.interval = activeCycle;
+      u.step = 0;
+      u.interval = activeCycle;
+    } else if (timing === "ready") {
+      if (state.history[today]) state.history[today] = state.history[today].filter(id => id !== uid);
+      if (targetLevel === 1) {
+        u.step = 0;
+        u.interval = 0;
+        u.lastReview = null;
+      } else if (targetLevel === 2) {
+        u.step = 0;
+        u.interval = ACTIVE_TRIAL_DAYS;
+        u.lastReview = null;
+      } else if (targetLevel === 3) {
+        u.step = 0;
+        u.interval = masterCycle;
+        u.lastReview = null;
+      }
     } else if (targetLevel === 1) {
-      u.step = 0; u.interval = 0; u.lastReview = null;
+      // Today's study counts as Day 0 -> start ladder at Step 2 (Day 1 = tomorrow)
+      u.step = 1;
+      u.interval = 1;
+      u.lastReview = today;
     } else if (targetLevel === 2) {
-      u.step = 0; u.interval = activeCycle;
-      u.lastReview = (timing === "fresh") ? today : null;
+      u.step = 0;
+      if (timing === "fresh") {
+        u.interval = activeCycle;
+        u.lastReview = today;
+      } else {
+        // Smart mode: 2-day initial trial (or spread 2..5 days for multi-unit batches)
+        const targetDays = count === 1
+          ? ACTIVE_TRIAL_DAYS
+          : ACTIVE_TRIAL_DAYS + Math.floor((idx * (maxActiveSpread - ACTIVE_TRIAL_DAYS + 1)) / count);
+        u.interval = targetDays;
+        u.lastReview = today;
+      }
     } else if (targetLevel === 3) {
-      u.step = 0; u.interval = masterCycle;
-      u.lastReview = (timing === "ready") ? null : today;
+      u.step = 0;
+      u.interval = masterCycle;
+      if (timing === "fresh" || count === 1) {
+        u.lastReview = today;
+      } else {
+        // Smart spread across 1..masterCycle days (never today) while keeping interval = masterCycle
+        const targetDays = Math.max(1, Math.round(((idx + 1) * masterCycle) / count));
+        u.lastReview = shiftDateStr(today, -(masterCycle - targetDays));
+      }
     }
   }
 
   saveState();
   const lvlNames = ["خارج از چرخه", "بازحفظ (سطح ۱)", "مرور فعال (سطح ۲)", "ملکه (سطح ۳)"];
+  let dueNote = "";
+  if (targetLevel > 0) {
+    if (timing === "ready") dueNote = " • آماده در صف امروز";
+    else if (targetLevel === 1) dueNote = " • نوبت بعدی: فردا";
+    else if (targetLevel === 2) {
+      if (timing === "fresh") dueNote = ` • نوبت بعدی: ${toFa(activeCycle)} روز دیگر`;
+      else if (count === 1) dueNote = ` • تثبیت اولیه: ${toFa(ACTIVE_TRIAL_DAYS)} روز دیگر`;
+      else dueNote = ` • پخش تثبیت اولیه: ${toFa(ACTIVE_TRIAL_DAYS)} تا ${toFa(maxActiveSpread)} روز دیگر`;
+    } else if (targetLevel === 3) {
+      if (timing === "fresh" || count === 1) dueNote = ` • نوبت بعدی: ${toFa(masterCycle)} روز دیگر`;
+      else dueNote = ` • پخش هوشمند تا ${toFa(masterCycle)} روز دیگر`;
+    }
+  }
+
   renderActiveTab();
-  showToast(`${labelText} (${toFa(unitIds.length)} بخش) ← ${lvlNames[targetLevel]}`, true);
+  showToast(`${labelText} (${toFa(count)} بخش) ← ${lvlNames[targetLevel]}${dueNote}`, true);
 }
 
 function renderSurahList() {
@@ -2278,9 +2368,16 @@ function openUnitModal(uid) {
   editingUid = uid;
   const meta = UNIT_META[uid];
   const u = state.units[uid];
+  editingOldLevel = u.level;
+  const today = getTodayStr();
+  const reviewedToday = getTodayReviewedSet();
+  const nextDays = getDaysUntilNextDue(uid, today, reviewedToday);
+  const lastTxt = (u.lastReview && (u.count || 0) > 0) ? formatJalali(u.lastReview) : "ثبت نشده";
+  const nextTxt = u.level > 0 ? ` • نوبت بعدی: ${formatDueCountdown(nextDays)}` : "";
+
   document.getElementById("umTitle").textContent = `صفحه ${toFa(meta.page)} — سوره ${meta.surahName}`;
   document.getElementById("umSub").textContent =
-    `جزء ${toFa(meta.juz)}${meta.isShared ? ' • صفحه مشترک (مستقل)' : ''} • آخرین مرور: ${u.lastReview ? formatJalali(u.lastReview) : "ثبت نشده"} • کل مرورها: ${toFa(u.count || 0)} بار`;
+    `جزء ${toFa(meta.juz)}${meta.isShared ? ' • صفحه مشترک (مستقل)' : ''} • آخرین مرور: ${lastTxt} • کل مرورها: ${toFa(u.count || 0)} بار${nextTxt}`;
   document.getElementById("umNote").value = u.note || "";
   document.getElementById("umLadderStep").value = String(u.step || 0);
   document.getElementById("umInterval").value = u.interval || state.settings.activeCycle;
@@ -2296,9 +2393,18 @@ function setModalLevel(lvl, adjustDefault = true) {
   });
   document.getElementById("umLadderRow").style.display = lvl === 1 ? "block" : "none";
   document.getElementById("umIntervalRow").style.display = (lvl === 2 || lvl === 3) ? "block" : "none";
-  if (adjustDefault) {
-    if (lvl === 2) document.getElementById("umInterval").value = state.settings.activeCycle;
-    if (lvl === 3) document.getElementById("umInterval").value = state.settings.masterCycle;
+  document.getElementById("umReadyRow").style.display = lvl > 0 ? "block" : "none";
+
+  if (adjustDefault && editingUid) {
+    const u = state.units[editingUid];
+    if (lvl === editingOldLevel) {
+      if (lvl === 1) document.getElementById("umLadderStep").value = String(u.step || 0);
+      if (lvl === 2 || lvl === 3) document.getElementById("umInterval").value = u.interval || state.settings.activeCycle;
+    } else {
+      if (lvl === 1) document.getElementById("umLadderStep").value = "1";
+      if (lvl === 2) document.getElementById("umInterval").value = ACTIVE_TRIAL_DAYS;
+      if (lvl === 3) document.getElementById("umInterval").value = state.settings.masterCycle;
+    }
   }
 }
 
@@ -2309,28 +2415,33 @@ function saveUnitModal() {
   const today = getTodayStr();
   const u = state.units[editingUid];
   const oldLvl = u.level;
+  const oldStep = u.step;
+  const readyMode = document.getElementById("umReadySelect").value;
   u.level = modalSelectedLevel;
   u.note = document.getElementById("umNote").value.trim().slice(0, 600);
 
   if (u.level === 1) {
-    u.step = Number(document.getElementById("umLadderStep").value) || 0;
-    u.interval = LADDER_GAPS[u.step];
-    if (oldLvl !== 1) {
+    const selectedStep = Number(document.getElementById("umLadderStep").value) || 0;
+    u.step = selectedStep;
+    if (readyMode === "now") {
+      u.interval = LADDER_GAPS[u.step];
       u.lastReview = null;
       if (state.history[today]) state.history[today] = state.history[today].filter(id => id !== editingUid);
+    } else if (readyMode === "today" || oldLvl !== 1) {
+      u.interval = Math.max(1, LADDER_GAPS[u.step]);
+      u.lastReview = today;
+    } else if (selectedStep !== oldStep) {
+      u.interval = LADDER_GAPS[u.step];
     }
   } else if (u.level === 2 || u.level === 3) {
     u.step = 0;
+    const defaultIv = u.level === 2 ? ACTIVE_TRIAL_DAYS : state.settings.masterCycle;
     const iv = parseInt(toEnDigits(document.getElementById("umInterval").value), 10);
-    u.interval = Math.max(1, Math.min(90, isNaN(iv) ? state.settings.activeCycle : iv));
-    const readyMode = document.getElementById("umReadySelect").value;
+    u.interval = Math.max(1, Math.min(90, isNaN(iv) ? defaultIv : iv));
     if (readyMode === "now") {
       u.lastReview = null;
-      // Remove from today's reviewed list so it genuinely appears in Today's queue right away
       if (state.history[today]) state.history[today] = state.history[today].filter(id => id !== editingUid);
-    } else if (readyMode === "today") {
-      u.lastReview = today;
-    } else if (oldLvl !== u.level && u.level === 3 && !u.lastReview) {
+    } else if (readyMode === "today" || oldLvl !== u.level) {
       u.lastReview = today;
     }
   } else {
@@ -2341,7 +2452,9 @@ function saveUnitModal() {
   closeModal("unitModal");
   renderActiveTab();
   const meta = UNIT_META[editingUid];
-  showToast(`تغییرات ص ${toFa(meta.page)} (${meta.surahName}) ذخیره شد.`, true);
+  const nextDays = getDaysUntilNextDue(editingUid, today, getTodayReviewedSet());
+  const dueMsg = u.level > 0 ? ` • نوبت بعدی: ${formatDueCountdown(nextDays)}` : "";
+  showToast(`تغییرات ص ${toFa(meta.page)} (${meta.surahName}) ذخیره شد${dueMsg}`, true);
 }
 
 function renderStats() {
@@ -2454,19 +2567,19 @@ function exportCSV() {
       lvlNames[u.level],
       u.level === 1 ? `${u.step + 1} از 5 (${LADDER_LABELS[u.step]})` : "-",
       u.level === 0 ? 0 : getUnitTargetGap(u),
-      u.lastReview ? formatJalali(u.lastReview, false) : "",
+      (u.lastReview && (u.count || 0) > 0) ? formatJalali(u.lastReview, false) : "",
       u.count || 0,
       u.note || ""
     ]);
   }
   const csvContent = "\uFEFF" + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\r\n");
-  downloadBlob(csvContent, `hafezyar-quran-v2.2-excel-${formatJalali(getTodayStr(), false).replace(/\//g,"-")}.csv`, "text/csv;charset=utf-8;");
+  downloadBlob(csvContent, `hafezyar-quran-v2.3-excel-${formatJalali(getTodayStr(), false).replace(/\//g,"-")}.csv`, "text/csv;charset=utf-8;");
   showToast("فایل اکسل (CSV) آماده دانلود شد.", false);
 }
 
 function exportJSON() {
   const payload = JSON.stringify(buildCompactStateObj());
-  downloadBlob(payload, `hafezyar-quran-v2.2-backup-${formatJalali(getTodayStr(), false).replace(/\//g,"-")}.json`, "application/json;charset=utf-8;");
+  downloadBlob(payload, `hafezyar-quran-v2.3-backup-${formatJalali(getTodayStr(), false).replace(/\//g,"-")}.json`, "application/json;charset=utf-8;");
   markBackupCompleted();
   showToast("فایل پشتیبان JSON ذخیره شد.", false);
 }
@@ -2580,7 +2693,7 @@ function updateHeaderDate() {
   const today = getTodayStr();
   const [y, m, d] = today.split("-").map(Number);
   const wd = FA_WEEKDAYS[new Date(y, m - 1, d).getDay()];
-  document.getElementById("headerDate").textContent = `${wd} ${formatJalali(today)} • نسخه ۲.۲ (صفحه–سوره)`;
+  document.getElementById("headerDate").textContent = `${wd} ${formatJalali(today)} • نسخه ۲.۳ (صفحه–سوره)`;
 }
 
 function checkDayRollover() {
