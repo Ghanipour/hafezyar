@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hafezyar-quran-v2.3';
+const CACHE_NAME = 'hafezyar-quran-v2.4';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
